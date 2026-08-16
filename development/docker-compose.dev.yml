@@ -1,0 +1,326 @@
+services:
+  postgres_db:
+    image: postgres:17.5-alpine3.21
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  keycloak-db:
+    image: postgres:17.5-alpine3.21
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: ${KC_DB_USERNAME}
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD}
+    volumes:
+      - keycloak_data:/var/lib/postgresql/data
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.6
+    restart: unless-stopped
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: ${KC_DB_URL}
+      KC_DB_USERNAME: ${KC_DB_USERNAME}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_ALLOWED_FRONTEND_ORIGINS: ${KC_ALLOWED_FRONTEND_ORIGINS}
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_STRICT_HTTPS: "false"
+      KC_HOSTNAME: ${KC_HOSTNAME}
+      KC_HOSTNAME_ADMIN: ${KC_HOSTNAME_ADMIN}
+      PROXY_ADDRESS_FORWARDING: ${PROXY_ADDRESS_FORWARDING}
+      KEYCLOAK_IMPORT: /opt/keycloak/data/import/QuickDeskIT_REALM-realm.json
+      KC_HEALTH_ENABLED: "true"
+      KC_PROXY: none   
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./keycloak_dev_scripts/QuickDeskIT_REALM_export:/opt/keycloak/data/import
+      - ./keycloak_theme:/opt/keycloak/providers/
+    depends_on:
+      - keycloak-db
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 90s
+    command: ["start-dev", "--import-realm"]
+
+  mongo:
+    image: mongo:7.0.21
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    command: ["--quiet", "--logpath", "/dev/null"]
+
+  api:
+    container_name: quickdesk-api
+    build:
+      context: ../api
+      dockerfile: Dockerfile.dev
+    environment:
+      POSTGRES_SERVER: ${POSTGRES_SERVER}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+      KC_REALM: ${KEYCLOAK_REALM}
+      KC_FRONTEND_CLIENT_ID: ${KEYCLOAK_FRONTEND_CLIENT_ID}
+      KC_BASE_URL: ${KEYCLOAK_BASE_URL}
+      KC_BASE_URL_INTERNAL: ${KEYCLOAK_BASE_URL_INTERNAL}
+      KC_BACKEND_CLIENT_ID: ${KEYCLOAK_BACKEND_CLIENT_ID}
+      KC_BACKEND_CLIENT_SECRET: ${KEYCLOAK_BACKEND_CLIENT_SECRET}
+      KEYCLOAK_BASE_URL_INTERNAL: ${KEYCLOAK_BASE_URL_INTERNAL}
+
+      MONGO_URL: ${MONGO_URL}
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE}
+
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT}
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET_NAME: ${MINIO_BUCKET}
+      MINIO_SECURE: ${MINIO_SECURE}
+      MINIO_PUBLIC_URL: ${MINIO_PUBLIC_URL}
+      MINIO_PROFILE_PIC_BUCKET_NAME: ${MINIO_PROFILE_PIC_BUCKET_NAME}
+      RABBITMQ_USER: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+      RABBITMQ_PORT: ${RABBITMQ_PORT}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+      RABBITMQ_EXCHANGE: ${RABBITMQ_EXCHANGE}
+      RABBITMQ_EMAIL_QUEUE: ${RABBITMQ_EMAIL_QUEUE}
+      RABBITMQ_ROUTING_KEY: ${RABBITMQ_ROUTING_KEY}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      REDIS_URL: ${REDIS_URL}          
+      REDIS_NOTIFICATION_CHANNEL: ${REDIS_NOTIFICATION_CHANNEL}
+      LOG_LEVEL:    ${LOG_LEVEL:-DEBUG}
+      SERVICE_NAME: quickdesk-api
+      ENVIRONMENT:  development
+
+    ports:
+      - "80:80"
+    volumes:
+      - ../api:/app
+    depends_on:
+      postgres_db:
+        condition: service_started
+      keycloak:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:                                 # QUIC-WS
+        condition: service_healthy
+    restart: on-failure
+
+  web-dev:
+    build:
+      context: ../web
+      dockerfile: Dockerfile.dev
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ../web:/app:cached
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+      VITE_API_URL: ${VITE_API_URL}
+      VITE_KEYCLOAK_BASE_URL: ${VITE_KEYCLOAK_BASE_URL}
+      VITE_KEYCLOAK_REALM: ${VITE_KEYCLOAK_REALM}
+      VITE_KEYCLOAK_CLIENT_ID: ${VITE_KEYCLOAK_CLIENT_ID}
+      VITE_SOCKET_URL: ${VITE_SOCKET_URL}
+    depends_on:
+      - api
+      - keycloak
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--force"]
+
+  minio:
+    image: minio/minio:RELEASE.2025-01-20T14-49-07Z
+    container_name: minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "9000:9000"   
+      - "9001:9001"   
+    volumes:
+      - minio_data:/data
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    depends_on:
+      - minio
+    environment:
+      MINIO_ROOT_USER:               ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD:           ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET:                  ${MINIO_BUCKET}
+      MINIO_PROFILE_PIC_BUCKET_NAME: ${MINIO_PROFILE_PIC_BUCKET_NAME}
+    entrypoint: >
+      /bin/sh -c "
+      sleep 5;
+      mc alias set local http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD;
+      mc mb --ignore-existing local/$$MINIO_BUCKET;
+      mc mb --ignore-existing local/$$MINIO_PROFILE_PIC_BUCKET_NAME;
+      exit 0;
+      "
+
+  redis:                                      # QUIC-WS
+    image: redis:7.4.3-alpine3.21
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.13.7-management
+    container_name: quickdesk-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST}
+    ports:
+      - "${RABBITMQ_PORT}:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  email-worker:
+    build:
+      context: ../notification_worker/email_worker
+      dockerfile: Dockerfile
+    environment:
+      RABBITMQ_USER: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+      RABBITMQ_PORT: ${RABBITMQ_PORT}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+      RABBITMQ_EXCHANGE: ${RABBITMQ_EXCHANGE}
+      RABBITMQ_EMAIL_QUEUE: ${RABBITMQ_EMAIL_QUEUE}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USERNAME: ${SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      EMAIL_FROM: ${EMAIL_FROM}
+
+      LOG_LEVEL:    ${LOG_LEVEL:-DEBUG}
+      SERVICE_NAME: quickdesk-email-worker
+      ENVIRONMENT:  development
+
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  push-notification-worker:
+    build:
+      context: ..
+      dockerfile: notification_worker/push_notification_worker/Dockerfile
+    environment:
+      POSTGRES_SERVER: ${POSTGRES_SERVER}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+      RABBITMQ_USER: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+      RABBITMQ_PORT: ${RABBITMQ_PORT}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+      RABBITMQ_EXCHANGE: ${RABBITMQ_EXCHANGE}
+      RABBITMQ_NOTIFICATION_QUEUE: ${RABBITMQ_NOTIFICATION_QUEUE}
+      REDIS_URL: ${REDIS_URL}
+      REDIS_NOTIFICATION_CHANNEL: ${REDIS_NOTIFICATION_CHANNEL}
+
+      LOG_LEVEL:    ${LOG_LEVEL:-DEBUG}
+      SERVICE_NAME: quickdesk-push-worker
+      ENVIRONMENT:  development
+
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres_db:
+        condition: service_started
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:3.0.0
+    container_name: quickdesk-loki
+    command: -config.file=/etc/loki/loki-config.yml
+    ports:
+      - "3100:3100"
+    volumes:
+      - ../observability/development/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki_data:/loki
+    restart: unless-stopped
+
+  promtail:
+    image: grafana/promtail:3.0.0
+    container_name: quickdesk-promtail
+    command: -config.file=/etc/promtail/promtail-config.yml
+    volumes:
+      - ../observability/development/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on:
+      - loki
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    container_name: quickdesk-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ../observability/development/grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - loki
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  keycloak_data:
+  mongo_data:
+  minio_data:
+  rabbitmq_data:
+  loki_data:
+  grafana_data:
+  redis_data:                                # QUIC-WS

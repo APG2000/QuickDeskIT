@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickDesk - Ticket Reopened</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f6f9;">
+
+<!-- Preheader -->
+<div style="display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#f4f6f9;">
+  Ticket #{{ticket_id}} has been reopened and will be reviewed again.
+</div>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f6f9;">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+
+      <!-- Container -->
+      <table width="600" cellpadding="0" cellspacing="0" border="0"
+             style="width:100%; max-width:600px; background-color:#ffffff; border-radius:12px; overflow:hidden;">
+
+        <!-- Header -->
+        <tr>
+          <td style="background-color:#1B3A57; padding:32px 40px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td>
+                  <table cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="width:44px; height:44px; background-color:#F7931E; border-radius:8px;
+                                 text-align:center; font-family:Arial,sans-serif;
+                                 font-size:22px; font-weight:bold; color:#ffffff;">
+                        Q
+                      </td>
+                      <td style="padding-left:12px; font-family:Arial,sans-serif;
+                                 font-size:24px; font-weight:bold; color:#ffffff;">
+                        Quick<span style="color:#F7931E;">Desk</span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td align="right"
+                    style="font-family:Arial,sans-serif; font-size:12px;
+                           color:#d1d5db; text-transform:uppercase; letter-spacing:1px;">
+                  IT Support Platform
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Banner -->
+        <tr>
+          <td style="background-color:#F59E0B; padding:14px 40px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="font-family:Arial,sans-serif; font-size:14px;
+                           font-weight:bold; color:#ffffff; text-transform:uppercase;">
+                  Ticket Reopened
+                </td>
+                <td align="right"
+                    style="font-family:Arial,sans-serif; font-size:13px; color:#ffffff;">
+                  {{reopened_at}}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Content -->
+        <tr>
+          <td style="padding:40px; font-family:Arial,sans-serif; color:#1B3A57;">
+
+            <p style="font-size:16px; margin:0 0 24px 0;">
+              Hello <strong>{{actor_name}}</strong>,
+            </p>
+
+            <p style="font-size:15px; line-height:1.6; color:#4a5568; margin:0 0 32px 0;">
+              The following ticket has been reopened and will be reviewed again by our support team.
+            </p>
+
+            <!-- Ticket Reference -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;">
+              <tr>
+                <td style="background-color:#f8fafc; padding:16px 20px; border-left:4px solid #F7931E;">
+                  <span style="font-size:13px; color:#64748b;">Ticket</span>
+                  <span style="font-size:20px; font-weight:bold; color:#1B3A57; margin-left:8px;">
+                    #{{ticket_id}}
+                  </span>
+                  <span style="font-size:14px; color:#64748b; margin-left:16px;">
+                    {{category_name}}
+                  </span>
+                </td>
+              </tr>
+            </table>
+
+            <!-- Status Change Card -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                   style="background-color:#f8fafc; border:1px solid #e2e8f0;
+                          border-radius:10px; margin-bottom:32px;">
+              <tr>
+                <td style="padding:28px;">
+
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td align="center" width="45%">
+                        <p style="margin:0 0 8px 0; font-size:12px; color:#64748b; text-transform:uppercase;">
+                          Previous Status
+                        </p>
+                        <span style="display:inline-block; padding:8px 18px;
+                                     background-color:#E5E7EB; color:#374151;
+                                     font-size:13px; font-weight:bold; text-transform:uppercase;
+                                     border-radius:14px;">
+                          {{old_status}}
+                        </span>
+                      </td>
+
+                      <td align="center" width="10%">
+                        <span style="font-size:20px; color:#F59E0B;">→</span>
+                      </td>
+
+                      <td align="center" width="45%">
+                        <p style="margin:0 0 8px 0; font-size:12px; color:#64748b; text-transform:uppercase;">
+                          Current Status
+                        </p>
+                        <span style="display:inline-block; padding:8px 18px;
+                                     background-color:#F59E0B; color:#ffffff;
+                                     font-size:13px; font-weight:bold; text-transform:uppercase;
+                                     border-radius:14px;">
+                          {{status}}
+                        </span>
+                      </td>
+                    </tr>
+                  </table>
+
+                  <hr style="border:none; border-top:1px solid #e2e8f0; margin:24px 0;">
+
+                  <p style="margin:0; font-size:13px; text-align:center; color:#64748b;">
+                    Our support team will analyze your request again and keep you informed.
+                  </p>
+
+                </td>
+              </tr>
+            </table>
+
+            <!-- CTA -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center">
+                  <a href="{{ticket_url}}"
+                     style="display:inline-block; padding:14px 36px;
+                            background-color:#F7931E; color:#ffffff;
+                            font-size:15px; font-weight:bold;
+                            text-decoration:none; border-radius:6px;">
+                    View Ticket
+                  </a>
+                </td>
+              </tr>
+            </table>
+
+            <p style="margin-top:24px; font-size:13px; text-align:center; color:#64748b; line-height:1.6;">
+              You will receive notifications about updates on this ticket.<br>
+              Average response time: <strong style="color:#1B3A57;">2–4 hours</strong>
+            </p>
+
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background-color:#1B3A57; padding:28px 40px; text-align:center;">
+            <p style="margin:0 0 8px 0; font-size:13px; color:#cbd5e1;">
+              This email was automatically sent by the QuickDesk system.
+            </p>
+            <p style="margin:0; font-size:12px; color:#94a3b8;">
+              © 2025 QuickDesk – IT Support Platform
+            </p>
+          </td>
+        </tr>
+
+      </table>
+      <!-- End Container -->
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+apiVersion: 1
+
+datasources:
+  - name: Loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    isDefault: true
+    version: 1
+    editable: false
+    jsonData:
+      maxLines: 1000
+      derivedFields:
+        # Clicking a correlation_id value opens a filtered view of all log lines
+        - name: correlation_id
+          matcherRegex: '"correlation_id":"([a-f0-9]{16})"'
+          url: '/explore?left={"datasource":"Loki","queries":[{"expr":"{service_name=~\".+\"} |= \"$${__value.raw}\""}],"range":{"from":"now-1h","to":"now"}}'
+          urlDisplayLabel: "Trace request"

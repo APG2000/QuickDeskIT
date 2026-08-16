@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickDesk - Ticket Resolved</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f6f9;">
+
+<!-- Preheader -->
+<div style="display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#f4f6f9;">
+  Your ticket #{{ticket_id}} has been resolved. View details or reopen if needed.
+</div>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f6f9;">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+
+      <!-- Container -->
+      <table width="600" cellpadding="0" cellspacing="0" border="0"
+             style="width:100%; max-width:600px; background-color:#ffffff; border-radius:12px; overflow:hidden;">
+
+        <!-- Header -->
+        <tr>
+          <td style="background-color:#1B3A57; padding:32px 40px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td>
+                  <table cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="width:44px; height:44px; background-color:#F7931E; border-radius:8px;
+                                 text-align:center; font-family:Arial,sans-serif;
+                                 font-size:22px; font-weight:bold; color:#ffffff;">
+                        Q
+                      </td>
+                      <td style="padding-left:12px; font-family:Arial,sans-serif;
+                                 font-size:24px; font-weight:bold; color:#ffffff;">
+                        Quick<span style="color:#F7931E;">Desk</span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td align="right"
+                    style="font-family:Arial,sans-serif; font-size:12px;
+                           color:#d1d5db; text-transform:uppercase; letter-spacing:1px;">
+                  IT Support Platform
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Banner -->
+        <tr>
+          <td style="background-color:#10B981; padding:14px 40px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="font-family:Arial,sans-serif; font-size:14px; font-weight:bold; color:#ffffff; text-transform:uppercase;">
+                  Ticket Resolved
+                </td>
+                <td align="right" style="font-family:Arial,sans-serif; font-size:13px; color:#ffffff;">
+                  {{resolved_at}}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Content -->
+        <tr>
+          <td style="padding:40px; font-family:Arial,sans-serif; color:#1B3A57;">
+
+            <!-- Success icon (email-safe) -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;">
+              <tr>
+                <td align="center">
+                  <table cellpadding="0" cellspacing="0" border="0"
+                         style="width:80px; height:80px; background-color:#10B981; border-radius:40px;">
+                    <tr>
+                      <td align="center" valign="middle"
+                          style="font-family:Arial,sans-serif; font-size:40px; font-weight:bold; color:#ffffff; line-height:80px;">
+                        ✓
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+            <p style="font-size:16px; margin:0 0 16px 0; text-align:center;">
+              Hello <strong>{{recipient_name}}</strong>,
+            </p>
+
+            <p style="font-size:15px; line-height:1.6; color:#4a5568; margin:0 0 32px 0; text-align:center;">
+              Good news — your ticket has been resolved successfully.
+            </p>
+
+            <!-- Ticket Summary Card -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                   style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:32px;">
+              <tr>
+                <td style="padding:24px;">
+
+                  <!-- Ticket header -->
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:18px;">
+                    <tr>
+                      <td>
+                        <span style="font-size:12px; color:#64748b; text-transform:uppercase;">Ticket</span><br>
+                        <span style="font-size:26px; font-weight:bold; color:#1B3A57;">#{{ticket_id}}</span>
+                      </td>
+                      <td align="right">
+                        <span style="display:inline-block; padding:6px 14px;
+                                     background-color:#D1FAE5; color:#065F46;
+                                     font-size:12px; font-weight:bold; text-transform:uppercase;
+                                     border-radius:14px;">
+                          {{status}}
+                        </span>
+                      </td>
+                    </tr>
+                  </table>
+
+                  <hr style="border:none; border-top:1px solid #e2e8f0; margin:18px 0;">
+
+                  <!-- Resolution details -->
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="padding:6px 0;">
+                        <span style="font-size:13px; color:#64748b;">Category:</span>
+                        <span style="font-size:13px; color:#1B3A57; font-weight:bold; margin-left:6px;">{{category_name}}</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding:6px 0;">
+                        <span style="font-size:13px; color:#64748b;">Resolved by:</span>
+                        <span style="font-size:13px; color:#1B3A57; font-weight:bold; margin-left:6px;">{{resolver_name}}</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding:6px 0;">
+                        <span style="font-size:13px; color:#64748b;">Resolution time:</span>
+                        <span style="font-size:13px; color:#1B3A57; font-weight:bold; margin-left:6px;">{{resolution_time}}</span>
+                      </td>
+                    </tr>
+                  </table>
+
+                  {% if resolution_note %}
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;">
+                    <tr>
+                      <td style="background-color:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:14px;">
+                        <span style="display:block; font-size:12px; color:#64748b; text-transform:uppercase; margin-bottom:8px;">
+                          Resolution Note
+                        </span>
+                        <p style="margin:0; font-size:14px; line-height:1.6; color:#4a5568;">
+                          {{resolution_note}}
+                        </p>
+                      </td>
+                    </tr>
+                  </table>
+                  {% endif %}
+
+                </td>
+              </tr>
+            </table>
+
+            <!-- CTA Buttons -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center">
+
+                  <!-- Primary -->
+                  <a href="{{ticket_url}}"
+                     style="display:inline-block; padding:14px 28px; background-color:#F7931E; color:#ffffff;
+                            font-size:15px; font-weight:bold; text-decoration:none; border-radius:6px;">
+                    View Details
+                  </a>
+
+                  <!-- Spacer -->
+                  <span style="display:inline-block; width:10px; font-size:1px; line-height:1px;">&nbsp;</span>
+
+                  <!-- Secondary -->
+                  <!-- <a href="{{reopen_url}}"
+                     style="display:inline-block; padding:14px 20px; background-color:#f1f5f9; color:#64748b;
+                            font-size:14px; font-weight:bold; text-decoration:none; border-radius:6px;">
+                    Issue not resolved?
+                  </a> -->
+
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background-color:#1B3A57; padding:28px 40px; text-align:center;">
+            <p style="margin:0 0 8px 0; font-size:13px; color:#cbd5e1; font-family:Arial,sans-serif;">
+              Thank you for using QuickDesk.
+            </p>
+            <p style="margin:0 0 8px 0; font-size:13px; color:#cbd5e1; font-family:Arial,sans-serif;">
+              This email was automatically sent by the QuickDesk system.
+            </p>
+            <p style="margin:0; font-size:12px; color:#94a3b8; font-family:Arial,sans-serif;">
+              © 2025 QuickDesk – IT Support Platform
+            </p>
+          </td>
+        </tr>
+
+      </table>
+      <!-- End Container -->
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

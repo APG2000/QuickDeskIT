@@ -1,0 +1,23 @@
+import os
+
+
+class Settings:
+    RABBITMQ_USER = os.getenv("RABBITMQ_USER")
+    RABBITMQ_PASSWORD = os.getenv("RABBITMQ_PASSWORD")
+    RABBITMQ_HOST = os.getenv("RABBITMQ_HOST")
+    RABBITMQ_PORT = int(os.getenv("RABBITMQ_PORT", "5672"))
+    RABBITMQ_VHOST = os.getenv("RABBITMQ_VHOST")
+    RABBITMQ_EXCHANGE = os.getenv("RABBITMQ_EXCHANGE")
+    RABBITMQ_NOTIFICATION_QUEUE = os.getenv("RABBITMQ_NOTIFICATION_QUEUE")
+
+    POSTGRES_SERVER = os.getenv("POSTGRES_SERVER")
+    POSTGRES_USER = os.getenv("POSTGRES_USER")
+    POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
+    POSTGRES_PORT = int(os.getenv("POSTGRES_PORT", "5432"))
+    POSTGRES_DB = os.getenv("POSTGRES_DB")
+
+    REDIS_URL = os.getenv("REDIS_URL")
+    REDIS_NOTIFICATION_CHANNEL = os.getenv("REDIS_NOTIFICATION_CHANNEL")
+
+
+settings = Settings()

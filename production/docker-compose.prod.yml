@@ -1,0 +1,430 @@
+name: quickdesk-prod
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "50m"
+    max-file: "5"
+services:
+
+  postgres_db:
+    image: postgres:17.5-alpine3.21
+    logging: *default-logging
+    environment:
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB:       ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  keycloak-db:
+    image: postgres:17.5-alpine3.21
+    logging: *default-logging
+    environment:
+      POSTGRES_DB:       keycloak
+      POSTGRES_USER:     ${KC_DB_USERNAME}
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD}
+    volumes:
+      - keycloak_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${KC_DB_USERNAME} -d keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.7
+    logging: *default-logging
+    restart: unless-stopped
+    environment:
+      KC_DB:                   postgres
+      KC_DB_URL:               ${KC_DB_URL}
+      KC_DB_USERNAME:          ${KC_DB_USERNAME}
+      KC_DB_PASSWORD:          ${KC_DB_PASSWORD}
+      KEYCLOAK_ADMIN:          ${KEYCLOAK_ADMIN}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_HTTP_ENABLED:         "true"
+      KC_HOSTNAME_STRICT:      "false"
+      KC_PROXY_HEADERS:        xforwarded
+      KC_HEALTH_ENABLED:       "true"
+    volumes:
+      - ./keycloak_dev_scripts/QuickDeskIT_REALM_export:/opt/keycloak/data/import
+      - ./keycloak_theme/acme-theme.jar:/opt/keycloak/providers/acme-theme.jar
+    depends_on:
+      keycloak-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 90s
+    command:
+      - start
+      - --import-realm
+      - --http-port=8080
+      - --health-enabled=true
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.keycloak.rule=Host(`auth.quickdesk.online`)
+      - traefik.http.routers.keycloak.entrypoints=websecure
+      - traefik.http.routers.keycloak.tls.certresolver=letsencrypt
+      - traefik.http.services.keycloak.loadbalancer.server.port=8080
+    networks:
+      - default
+      - dokploy-network
+
+  mongo:
+    image: mongo:7.0.21
+    logging: *default-logging
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE:      ${MONGO_INITDB_DATABASE}
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  rabbitmq:
+    image: rabbitmq:3.13.7-management-alpine
+    logging: *default-logging
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER:  ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS:  ${RABBITMQ_PASSWORD}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  minio:
+    image: minio/minio:RELEASE.2025-01-20T14-49-07Z
+    logging: *default-logging
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER:     ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.minio.rule=Host(`storage.quickdesk.online`)
+      - traefik.http.routers.minio.entrypoints=websecure
+      - traefik.http.routers.minio.tls.certresolver=letsencrypt
+      - traefik.http.services.minio.loadbalancer.server.port=9000
+    networks:
+      - default
+      - dokploy-network
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    logging: *default-logging
+    depends_on:
+      minio:
+        condition: service_healthy
+    restart: "no"
+    environment:
+      MINIO_ROOT_USER:     ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET:        ${MINIO_BUCKET}
+      MINIO_PROFILE_PIC_BUCKET_NAME: ${MINIO_PROFILE_PIC_BUCKET_NAME}
+    entrypoint: >
+      /bin/sh -c "
+        mc alias set local http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD &&
+        mc mb --ignore-existing local/$$MINIO_BUCKET &&
+        mc mb --ignore-existing local/$$MINIO_PROFILE_PIC_BUCKET_NAME;
+        exit 0
+      "
+
+  api:
+    build:
+      context: ../api
+      dockerfile: Dockerfile.prod
+    logging: *default-logging
+    environment:
+      POSTGRES_SERVER:          ${POSTGRES_SERVER}
+      POSTGRES_USER:            ${POSTGRES_USER}
+      POSTGRES_PASSWORD:        ${POSTGRES_PASSWORD}
+      POSTGRES_PORT:            ${POSTGRES_PORT}
+      POSTGRES_DB:              ${POSTGRES_DB}
+      KC_REALM:                 ${KEYCLOAK_REALM}
+      KC_FRONTEND_CLIENT_ID:    ${KEYCLOAK_FRONTEND_CLIENT_ID}
+      KC_BASE_URL:              ${KEYCLOAK_BASE_URL}
+      KC_BASE_URL_INTERNAL:     ${KEYCLOAK_BASE_URL_INTERNAL}
+      KC_BACKEND_CLIENT_ID:     ${KEYCLOAK_BACKEND_CLIENT_ID}
+      KC_BACKEND_CLIENT_SECRET: ${KEYCLOAK_BACKEND_CLIENT_SECRET}
+      MONGO_URL:                ${MONGO_URL}
+      MONGO_INITDB_DATABASE:    ${MONGO_INITDB_DATABASE}
+      MINIO_ENDPOINT:           ${MINIO_ENDPOINT}
+      MINIO_ROOT_USER:          ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD:      ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET_NAME:        ${MINIO_BUCKET}
+      MINIO_SECURE:             ${MINIO_SECURE:-false}
+      MINIO_EXTERNAL_SECURE:    ${MINIO_EXTERNAL_SECURE:-true}
+      MINIO_PROFILE_PIC_BUCKET_NAME: ${MINIO_PROFILE_PIC_BUCKET_NAME}
+      MINIO_PUBLIC_URL:         ${MINIO_PUBLIC_URL}
+      RABBITMQ_USER:            ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD:        ${RABBITMQ_PASSWORD}
+      RABBITMQ_HOST:            ${RABBITMQ_HOST}
+      RABBITMQ_PORT:            ${RABBITMQ_PORT}
+      RABBITMQ_VHOST:           ${RABBITMQ_VHOST}
+      RABBITMQ_EXCHANGE:        ${RABBITMQ_EXCHANGE}
+      RABBITMQ_EMAIL_QUEUE:     ${RABBITMQ_EMAIL_QUEUE}
+      RABBITMQ_ROUTING_KEY:     ${RABBITMQ_ROUTING_KEY}
+      ENVIRONMENT:              ${ENVIRONMENT:-production}
+      CORS_ORIGINS:             ${CORS_ORIGINS}
+      LOG_LEVEL:    ${LOG_LEVEL:-INFO}
+      SERVICE_NAME: quickdesk-api
+      REDIS_URL:    ${REDIS_URL}
+      REDIS_NOTIFICATION_CHANNEL: ${REDIS_NOTIFICATION_CHANNEL}
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      redis:                              
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:80/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.api.rule=Host(`api.quickdesk.online`)
+      - traefik.http.routers.api.entrypoints=websecure
+      - traefik.http.routers.api.tls.certresolver=letsencrypt
+      - traefik.http.services.api.loadbalancer.server.port=80
+      - traefik.http.services.api.loadbalancer.sticky.cookie=true
+      - traefik.http.services.api.loadbalancer.sticky.cookie.name=io_sticky
+      - traefik.http.services.api.loadbalancer.sticky.cookie.secure=true
+      - traefik.http.services.api.loadbalancer.sticky.cookie.httponly=true
+      - traefik.http.middlewares.api-headers.headers.customrequestheaders.X-Accel-Buffering=no
+      - traefik.http.services.api.loadbalancer.responseForwarding.flushInterval=-1ms
+      - traefik.http.routers.api.middlewares=api-headers
+    networks:
+      - default
+      - dokploy-network
+
+  web:
+    build:
+      context: ../web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL:            ${VITE_API_URL}
+        VITE_KEYCLOAK_BASE_URL:  ${VITE_KEYCLOAK_BASE_URL}
+        VITE_KEYCLOAK_REALM:     ${VITE_KEYCLOAK_REALM}
+        VITE_KEYCLOAK_CLIENT_ID: ${VITE_KEYCLOAK_CLIENT_ID}
+        VITE_SOCKET_URL:         ${VITE_SOCKET_URL}
+    logging: *default-logging
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.routers.web.rule=Host(`quickdesk.online`) || Host(`www.quickdesk.online`)
+      - traefik.http.routers.web.entrypoints=websecure
+      - traefik.http.routers.web.tls.certresolver=letsencrypt
+      - traefik.http.services.web.loadbalancer.server.port=80
+      - traefik.http.services.web.loadbalancer.healthcheck.path=/
+      - traefik.http.services.web.loadbalancer.healthcheck.interval=10s
+      - traefik.http.services.web.loadbalancer.healthcheck.timeout=5s
+    networks:
+      - default
+      - dokploy-network
+
+  email-worker:
+    build:
+      context: ../notification_worker/email_worker
+      dockerfile: Dockerfile
+    logging: *default-logging
+    environment:
+      RABBITMQ_USER:       ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD:   ${RABBITMQ_PASSWORD}
+      RABBITMQ_HOST:       ${RABBITMQ_HOST}
+      RABBITMQ_PORT:       ${RABBITMQ_PORT}
+      RABBITMQ_VHOST:      ${RABBITMQ_VHOST}
+      RABBITMQ_EXCHANGE:   ${RABBITMQ_EXCHANGE}
+      RABBITMQ_EMAIL_QUEUE: ${RABBITMQ_EMAIL_QUEUE}
+      SMTP_HOST:           ${SMTP_HOST}
+      SMTP_PORT:           ${SMTP_PORT}
+      SMTP_USERNAME:       ${SMTP_USERNAME}
+      SMTP_PASSWORD:       ${SMTP_PASSWORD}
+      SMTP_USE_TLS:        ${SMTP_USE_TLS:-true}
+      EMAIL_FROM:          ${EMAIL_FROM}
+      QUICKDESK_DOMAIN_URL: ${QUICKDESK_DOMAIN_URL}
+      LOG_LEVEL:    ${LOG_LEVEL:-INFO}
+      SERVICE_NAME: quickdesk-email-worker
+      ENVIRONMENT:  ${ENVIRONMENT:-production}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  push-notification-worker:
+    build:
+      context: ..
+      dockerfile: notification_worker/push_notification_worker/Dockerfile
+    logging: *default-logging
+    environment:
+      POSTGRES_SERVER: ${POSTGRES_SERVER}
+      POSTGRES_USER:   ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PORT:   ${POSTGRES_PORT}
+      POSTGRES_DB:     ${POSTGRES_DB}
+
+      RABBITMQ_USER:     ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_HOST:     ${RABBITMQ_HOST}
+      RABBITMQ_PORT:     ${RABBITMQ_PORT}
+      RABBITMQ_VHOST:    ${RABBITMQ_VHOST}
+      RABBITMQ_EXCHANGE: ${RABBITMQ_EXCHANGE}
+      RABBITMQ_NOTIFICATION_QUEUE: ${RABBITMQ_NOTIFICATION_QUEUE}
+      REDIS_URL:                   ${REDIS_URL}
+      REDIS_NOTIFICATION_CHANNEL:  ${REDIS_NOTIFICATION_CHANNEL}
+
+      LOG_LEVEL:    ${LOG_LEVEL:-INFO}
+      SERVICE_NAME: quickdesk-push-worker
+      ENVIRONMENT:  ${ENVIRONMENT:-production}
+
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres_db:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  loki:
+    image: grafana/loki:3.0.0
+    logging: *default-logging
+    command: -config.file=/etc/loki/loki-config.yml
+    volumes:
+      - ../observability/production/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki_data:/loki
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:3100/ready || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  promtail:
+    image: grafana/promtail:3.0.0
+    logging: *default-logging
+    command: -config.file=/etc/promtail/promtail-config.yml
+    volumes:
+      - ../observability/production/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    depends_on:
+      loki:
+        condition: service_healthy
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    logging: *default-logging
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP:     "false"
+      GF_AUTH_ANONYMOUS_ENABLED:  "false"
+      GF_SERVER_ROOT_URL:         https://logs.quickdesk.online
+    volumes:
+      - ../observability/production/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      loki:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.grafana.rule=Host(`logs.quickdesk.online`)
+      - traefik.http.routers.grafana.entrypoints=websecure
+      - traefik.http.routers.grafana.tls.certresolver=letsencrypt
+      - traefik.http.services.grafana.loadbalancer.server.port=3000
+    networks:
+      - default
+      - dokploy-network
+
+  redis:                                      
+    image: redis:7.4.3-alpine3.21
+    logging: *default-logging
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  keycloak_data:
+  mongo_data:
+  minio_data:
+  rabbitmq_data:
+  loki_data:      
+  grafana_data:   
+  redis_data:     
+
+networks:
+  default:
+    driver: bridge
+  dokploy-network:
+    external: true

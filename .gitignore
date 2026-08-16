@@ -1,0 +1,7 @@
+# Ignorar todos os ficheiros .env em qualquer subpasta
+**/.env
+**/pr_template
+**/pr_template.md
+**/PR_QUIC-3-US-1.md
+fc
+CLAUDE_SUGESTOES.md

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickDesk - New Message</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f4f6f9;">
+
+<!-- Preheader -->
+<div style="display:none; max-height:0; overflow:hidden;">
+  New message from {{sender_name}} on ticket #{{ticket_id}}
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f6f9;">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0"
+             style="width:100%; max-width:600px; background-color:#ffffff; border-radius:12px;">
+
+        <!-- Header -->
+        <tr>
+          <td style="background-color:#1B3A57; padding:32px 40px; border-radius:12px 12px 0 0;">
+            <table width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td>
+                  <span style="font-family:Segoe UI,Arial,sans-serif; font-size:26px; font-weight:700; color:#ffffff;">
+                    Quick<span style="color:#F7931E;">Desk</span>
+                  </span>
+                </td>
+                <td align="right"
+                    style="font-family:Segoe UI,Arial,sans-serif; font-size:12px; color:#d1d5db; text-transform:uppercase;">
+                  IT Support Platform
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Banner -->
+        <tr>
+          <td style="background-color:#F7931E; padding:14px 40px;">
+            <table width="100%">
+              <tr>
+                <td style="font-family:Segoe UI,Arial,sans-serif; font-size:14px; font-weight:600; color:#ffffff; text-transform:uppercase;">
+                  New Message
+                </td>
+                <td align="right"
+                    style="font-family:Segoe UI,Arial,sans-serif; font-size:13px; color:#ffffff;">
+                  {{sent_at}}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Content -->
+        <tr>
+          <td style="padding:40px; font-family:Segoe UI,Arial,sans-serif; color:#1B3A57;">
+
+            <p style="font-size:16px; margin:0 0 20px 0;">
+              Hello <strong>{{recipient_name}}</strong>,
+            </p>
+
+            <p style="font-size:15px; line-height:1.6; color:#4a5568; margin:0 0 24px 0;">
+              You have received a new message on ticket <strong>#{{ticket_id}}</strong>.
+            </p>
+
+            <!-- Ticket Reference -->
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+              <tr>
+                <td style="background-color:#f8fafc; padding:16px 20px; border-left:4px solid #F7931E;">
+                  <strong>#{{ticket_id}}</strong> · {{category_name}}
+                </td>
+              </tr>
+            </table>
+
+            <!-- Message Card -->
+            <table width="100%" cellpadding="0" cellspacing="0"
+                   style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:32px;">
+              <tr>
+                <td style="padding:24px;">
+
+                  <!-- Message Header -->
+                  <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:16px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0; font-size:15px; font-weight:600; color:#1B3A57;">
+                          {{sender_name}}
+                        </p>
+                        <p style="margin:4px 0 0 0; font-size:13px; color:#64748b;">
+                          {{sender_role}} · {{sent_at}}
+                        </p>
+                      </td>
+                    </tr>
+                  </table>
+
+                  <!-- Message Content -->
+                  <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td style="background-color:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:18px;">
+                        <p style="margin:0; font-size:15px; line-height:1.6; color:#374151; white-space:pre-wrap;">
+                          {{message_content}}
+                        </p>
+                      </td>
+                    </tr>
+                  </table>
+
+                  {% if has_attachments %}
+                  <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 8px 0; font-size:12px; color:#64748b; text-transform:uppercase;">
+                          Attachments ({{attachment_count}})
+                        </p>
+                        {% for item in attachments %}
+                        <a href="{{item.url}}"
+                           style="display:inline-block; margin:4px 8px 4px 0; padding:8px 12px;
+                                  background-color:#e2e8f0; border-radius:6px;
+                                  font-size:13px; color:#1B3A57; text-decoration:none;">
+                          {{item.name}}
+                        </a>
+                        {% endfor %}
+                      </td>
+                    </tr>
+                  </table>
+                  {% endif %}
+
+                </td>
+              </tr>
+            </table>
+
+            <!-- CTA -->
+            <table width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td align="center">
+                  <a href="{{ticket_url}}"
+                     style="display:inline-block; padding:14px 36px;
+                            background-color:#F7931E; color:#ffffff;
+                            font-size:15px; font-weight:600;
+                            text-decoration:none; border-radius:8px;">
+                    View Chat
+                  </a>
+
+                  <span style="display:inline-block; width:12px;"></span>
+
+                  
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background-color:#1B3A57; padding:32px 40px; border-radius:0 0 12px 12px; text-align:center;">
+            <p style="margin:0 0 8px 0; font-size:13px; color:#cbd5e1;">
+              This email was automatically sent by the QuickDesk system.
+            </p>
+            <p style="margin:0; font-size:12px; color:#94a3b8;">
+              © 2025 QuickDesk – IT Support Platform
+            </p>
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

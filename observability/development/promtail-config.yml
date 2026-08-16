@@ -1,0 +1,76 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  # Scrape all Docker container logs and attach container metadata as labels
+  - job_name: docker
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+        filters:
+          # Matches both naming conventions:
+          # - quickdesk-* (observability containers with explicit container_name)
+          # - development-* (app containers named by Docker Compose: <project>-<service>-<n>)
+          - name: name
+            values:
+              - "quickdesk-*"
+              - "development-api-*"
+              - "development-email-worker-*"
+    relabel_configs:
+      # Use the container name as the job label
+      - source_labels: [__meta_docker_container_name]
+        target_label: container
+        regex: "/(.*)"
+      # Attach the compose service name as a label
+      - source_labels: [__meta_docker_container_label_com_docker_compose_service]
+        target_label: service
+      # Attach the compose project name as a label
+      - source_labels: [__meta_docker_container_label_com_docker_compose_project]
+        target_label: project
+
+    pipeline_stages:
+      # Strip ANSI colour codes emitted by DevFormatter in development
+      # e.g. \033[32mINFO\033[0m  →  INFO
+      - replace:
+          expression: '(\x1b\[[0-9;]*[mK]|\x1b\(B)'
+          replace: ''
+
+      # Try to parse JSON log lines (production format)
+      - json:
+          expressions:
+            level: level
+            service_name: service_name
+            environment: environment
+            correlation_id: correlation_id
+
+      # Promote parsed fields to Loki labels for fast filtering
+      # Note: 'service' is already set by relabel_configs from Docker metadata,
+      # so we don't promote service_name here to avoid conflicts
+      - labels:
+          level:
+          environment:
+
+      # Fallback for development text format (DevFormatter):
+      # When JSON parse finds no 'level' field, extract it from the line start
+      # e.g. "INFO     quickdesk.http  request.start ..."
+      - match:
+          selector: '{level=""}'
+          stages:
+            - regex:
+                expression: '^(?P<level>DEBUG|INFO|WARNING|ERROR|CRITICAL)'
+            - labels:
+                level:
+
+      # Use the timestamp from the log record if available (JSON format only)
+      - timestamp:
+          source: timestamp
+          format: RFC3339Nano
+          fallback_formats:
+            - RFC3339

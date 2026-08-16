@@ -1,0 +1,2623 @@
+{
+  "id": "96ee1e4b-0fc4-4209-88b8-324eff297590",
+  "realm": "QuickDeskIT_REALM",
+  "notBefore": 0,
+  "defaultSignatureAlgorithm": "RS256",
+  "revokeRefreshToken": false,
+  "refreshTokenMaxReuse": 0,
+  "accessTokenLifespan": 300,
+  "accessTokenLifespanForImplicitFlow": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "ssoSessionIdleTimeoutRememberMe": 0,
+  "ssoSessionMaxLifespanRememberMe": 0,
+  "offlineSessionIdleTimeout": 2592000,
+  "offlineSessionMaxLifespanEnabled": false,
+  "offlineSessionMaxLifespan": 5184000,
+  "clientSessionIdleTimeout": 0,
+  "clientSessionMaxLifespan": 0,
+  "clientOfflineSessionIdleTimeout": 0,
+  "clientOfflineSessionMaxLifespan": 0,
+  "accessCodeLifespan": 60,
+  "accessCodeLifespanUserAction": 300,
+  "accessCodeLifespanLogin": 1800,
+  "actionTokenGeneratedByAdminLifespan": 43200,
+  "actionTokenGeneratedByUserLifespan": 300,
+  "oauth2DeviceCodeLifespan": 600,
+  "oauth2DevicePollingInterval": 5,
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "rememberMe": false,
+  "verifyEmail": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+  "permanentLockout": false,
+  "maxTemporaryLockouts": 0,
+  "bruteForceStrategy": "MULTIPLE",
+  "maxFailureWaitSeconds": 900,
+  "minimumQuickLoginWaitSeconds": 60,
+  "waitIncrementSeconds": 60,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxDeltaTimeSeconds": 43200,
+  "failureFactor": 30,
+  "roles": {
+    "realm": [
+      {
+        "id": "d100cab6-0865-4c25-8ac9-af753d47862c",
+        "name": "USER",
+        "description": "End User of QuickDeskIT",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "96ee1e4b-0fc4-4209-88b8-324eff297590",
+        "attributes": {}
+      },
+      {
+        "id": "081a862e-4ee2-4f3a-94cd-cf627d551263",
+        "name": "default-roles-quickdeskit_realm",
+        "description": "${role_default-roles}",
+        "composite": true,
+        "composites": {
+          "realm": [
+            "USER"
+          ]
+        },
+        "clientRole": false,
+        "containerId": "96ee1e4b-0fc4-4209-88b8-324eff297590",
+        "attributes": {}
+      },
+      {
+        "id": "17947749-f9cb-4caa-9d79-4ffbfe3c8ab4",
+        "name": "ORG_ADMIN",
+        "description": "Admin of an organization that uses QuickDesckIT",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "96ee1e4b-0fc4-4209-88b8-324eff297590",
+        "attributes": {}
+      },
+      {
+        "id": "64ae45e0-614c-49b5-a44f-245126b38468",
+        "name": "ORG_WORKER",
+        "description": "This is a person who works for a company that uses QuickDesk",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "96ee1e4b-0fc4-4209-88b8-324eff297590",
+        "attributes": {}
+      },
+      {
+        "id": "5bd75e1e-56c0-437e-a863-42d3a176a503",
+        "name": "offline_access",
+        "description": "${role_offline-access}",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "96ee1e4b-0fc4-4209-88b8-324eff297590",
+        "attributes": {}
+      },
+      {
+        "id": "3ec327c6-177c-4dca-b304-a01074b8ab2b",
+        "name": "QUICK_DESK_ADMIN",
+        "description": "GLOBAL Admin , this is the QUICKDESK ADMIN",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "96ee1e4b-0fc4-4209-88b8-324eff297590",
+        "attributes": {}
+      },
+      {
+        "id": "2067c08e-c830-4996-b3d4-c98cfc660807",
+        "name": "uma_authorization",
+        "description": "${role_uma_authorization}",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "96ee1e4b-0fc4-4209-88b8-324eff297590",
+        "attributes": {}
+      }
+    ],
+    "client": {
+      "realm-management": [
+        {
+          "id": "d03e5475-1cac-446c-9026-d1f1f310c340",
+          "name": "manage-events",
+          "description": "${role_manage-events}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "282d5538-30b4-4f0b-b61c-ea7e9dcd3c6d",
+          "name": "view-realm",
+          "description": "${role_view-realm}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "10fc9b0c-1c66-441f-a826-bedabb89a807",
+          "name": "impersonation",
+          "description": "${role_impersonation}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "840279ec-190f-4998-8ca6-0e598dba02b6",
+          "name": "manage-clients",
+          "description": "${role_manage-clients}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "b20b6671-2bef-44f5-9632-82b0412d002e",
+          "name": "query-realms",
+          "description": "${role_query-realms}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "86d0acb8-0846-4973-9020-bb872ec03eb2",
+          "name": "view-authorization",
+          "description": "${role_view-authorization}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "5e24c2f3-1899-4f33-b917-5bdc93c15eff",
+          "name": "view-events",
+          "description": "${role_view-events}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "abd2539f-617f-4825-a122-5928e5ccdfc3",
+          "name": "view-users",
+          "description": "${role_view-users}",
+          "composite": true,
+          "composites": {
+            "client": {
+              "realm-management": [
+                "query-users",
+                "query-groups"
+              ]
+            }
+          },
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "ffdef2e3-7e97-48cf-a6c7-8b005a19a824",
+          "name": "view-identity-providers",
+          "description": "${role_view-identity-providers}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "e183aeb9-7dc9-48f1-916e-20bbdc81f03f",
+          "name": "manage-realm",
+          "description": "${role_manage-realm}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "161c5217-44f9-44a3-83cc-556e3051ff3c",
+          "name": "query-users",
+          "description": "${role_query-users}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "8ba358bd-3eae-4011-b0d7-af857aabbd83",
+          "name": "realm-admin",
+          "description": "${role_realm-admin}",
+          "composite": true,
+          "composites": {
+            "client": {
+              "realm-management": [
+                "manage-events",
+                "view-realm",
+                "impersonation",
+                "manage-clients",
+                "query-realms",
+                "view-authorization",
+                "view-events",
+                "view-users",
+                "view-identity-providers",
+                "manage-realm",
+                "query-users",
+                "view-clients",
+                "manage-authorization",
+                "manage-identity-providers",
+                "manage-users",
+                "query-groups",
+                "create-client",
+                "query-clients"
+              ]
+            }
+          },
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "4aa345ff-ae14-48fe-b103-e2ebfb6996a0",
+          "name": "view-clients",
+          "description": "${role_view-clients}",
+          "composite": true,
+          "composites": {
+            "client": {
+              "realm-management": [
+                "query-clients"
+              ]
+            }
+          },
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "5d9c7b8a-fe9f-4944-8b4a-eeb407a3221b",
+          "name": "manage-authorization",
+          "description": "${role_manage-authorization}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "c7382cae-82c1-4708-a1de-62c454479f61",
+          "name": "manage-identity-providers",
+          "description": "${role_manage-identity-providers}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "c578a7f3-f2c5-4e98-88c7-8478fef7598f",
+          "name": "manage-users",
+          "description": "${role_manage-users}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "43b497ff-444c-4d0b-b44a-0afd3603420a",
+          "name": "query-groups",
+          "description": "${role_query-groups}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "a30df91e-f296-411a-bc4d-2f167f8eb1b2",
+          "name": "create-client",
+          "description": "${role_create-client}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        },
+        {
+          "id": "e224ff34-cbbd-446a-b80b-abc8ab4ce4e8",
+          "name": "query-clients",
+          "description": "${role_query-clients}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+          "attributes": {}
+        }
+      ],
+      "security-admin-console": [],
+      "admin-cli": [],
+      "QuickDesk-frontend": [],
+      "account-console": [],
+      "quickdesk-backend": [],
+      "broker": [
+        {
+          "id": "4a6bc405-240d-4817-af81-6f6e20e5467f",
+          "name": "read-token",
+          "description": "${role_read-token}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "bf02d776-dc2d-44ec-9135-f664c19a0e66",
+          "attributes": {}
+        }
+      ],
+      "account": [
+        {
+          "id": "5cea0668-d1b2-45fd-b0bc-6fa395ca9b89",
+          "name": "view-consent",
+          "description": "${role_view-consent}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "884ee065-4ced-4971-ac2f-ee55ecb77ee1",
+          "attributes": {}
+        },
+        {
+          "id": "c80a2c42-d073-4ea1-bc22-35f1464fe2cf",
+          "name": "view-groups",
+          "description": "${role_view-groups}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "884ee065-4ced-4971-ac2f-ee55ecb77ee1",
+          "attributes": {}
+        },
+        {
+          "id": "db68ce12-0399-40e1-9e26-72fa8481812b",
+          "name": "manage-account",
+          "description": "${role_manage-account}",
+          "composite": true,
+          "composites": {
+            "client": {
+              "account": [
+                "manage-account-links"
+              ]
+            }
+          },
+          "clientRole": true,
+          "containerId": "884ee065-4ced-4971-ac2f-ee55ecb77ee1",
+          "attributes": {}
+        },
+        {
+          "id": "b69e8f83-6bbf-4e8c-95da-dcfc677d214d",
+          "name": "delete-account",
+          "description": "${role_delete-account}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "884ee065-4ced-4971-ac2f-ee55ecb77ee1",
+          "attributes": {}
+        },
+        {
+          "id": "8c6f68fa-11a8-48e3-a758-fc53dba5e904",
+          "name": "view-applications",
+          "description": "${role_view-applications}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "884ee065-4ced-4971-ac2f-ee55ecb77ee1",
+          "attributes": {}
+        },
+        {
+          "id": "ff1c2e4b-d14c-4b8a-aad0-446150765bd0",
+          "name": "manage-consent",
+          "description": "${role_manage-consent}",
+          "composite": true,
+          "composites": {
+            "client": {
+              "account": [
+                "view-consent"
+              ]
+            }
+          },
+          "clientRole": true,
+          "containerId": "884ee065-4ced-4971-ac2f-ee55ecb77ee1",
+          "attributes": {}
+        },
+        {
+          "id": "dcdde5a0-9ec0-4b7a-8491-ea8f607d2ccf",
+          "name": "view-profile",
+          "description": "${role_view-profile}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "884ee065-4ced-4971-ac2f-ee55ecb77ee1",
+          "attributes": {}
+        },
+        {
+          "id": "535505b9-f29a-4561-978e-5c9951483e04",
+          "name": "manage-account-links",
+          "description": "${role_manage-account-links}",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "884ee065-4ced-4971-ac2f-ee55ecb77ee1",
+          "attributes": {}
+        }
+      ]
+    }
+  },
+  "groups": [],
+  "defaultRole": {
+    "id": "081a862e-4ee2-4f3a-94cd-cf627d551263",
+    "name": "default-roles-quickdeskit_realm",
+    "description": "${role_default-roles}",
+    "composite": true,
+    "clientRole": false,
+    "containerId": "96ee1e4b-0fc4-4209-88b8-324eff297590"
+  },
+  "requiredCredentials": [
+    "password"
+  ],
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyInitialCounter": 0,
+  "otpPolicyDigits": 6,
+  "otpPolicyLookAheadWindow": 1,
+  "otpPolicyPeriod": 30,
+  "otpPolicyCodeReusable": false,
+  "otpSupportedApplications": [
+    "totpAppFreeOTPName",
+    "totpAppGoogleName",
+    "totpAppMicrosoftAuthenticatorName"
+  ],
+  "localizationTexts": {
+    "en": {
+      "termsText": "<p><strong>Version 1.0 \u00b7 Effective 2026-05-30</strong></p>\n\n<h3>1. Acceptance of Terms</h3>\n<p>By accessing or using the QuickDesk IT helpdesk platform, you agree to be bound by these Terms and Conditions. If you do not agree, you may not use the platform. These terms apply to all users, including end users, support workers, and organization administrators.</p>\n\n<h3>2. Acceptable Use</h3>\n<p>You agree to use QuickDesk only for its intended purpose \u2014 submitting, managing, and resolving IT support requests within your organization. Permitted uses include:</p>\n<ul>\n<li>Submitting tickets for legitimate IT issues or service requests.</li>\n<li>Communicating professionally with support staff through the messaging system.</li>\n<li>Reviewing the status of your own tickets and support history.</li>\n<li>Uploading files directly related to the reported issue, within the allowed size limits.</li>\n</ul>\n\n<h3>3. Prohibited Conduct and Misuse</h3>\n<p>The following actions are strictly prohibited and may result in account suspension or termination:</p>\n<ul>\n<li>Submitting false, fraudulent, or malicious support tickets.</li>\n<li>Harassing, threatening, or using abusive language towards support staff or other users.</li>\n<li>Attempting to exploit or abuse the ticketing system to gain unauthorized access or benefits.</li>\n<li>Uploading malicious files, scripts, or executables through ticket attachments.</li>\n<li>Using the platform to distribute spam, malware, or any form of harmful content.</li>\n<li>Attempting to access other users' tickets or data without authorization.</li>\n<li>Reverse engineering, scraping, or interfering with the platform's functionality.</li>\n</ul>\n\n<h3>4. Responsibilities of Users</h3>\n<p>You are responsible for maintaining the confidentiality of your account credentials and for all activity that occurs under your account. You must notify your organization administrator immediately if you suspect unauthorized access.</p>\n\n<h3>5. Responsibilities of Organization Administrators</h3>\n<p>Organization administrators are responsible for managing user accounts within their organization, including granting and revoking access. Administrators must ensure that users comply with these Terms and Conditions.</p>\n\n<h3>6. Limitation of Liability</h3>\n<p>QuickDesk is provided on an \"as is\" and \"as available\" basis. The platform does not guarantee uninterrupted or error-free service. QuickDesk and its operators shall not be liable for service interruptions, downtime, or data loss arising from technical failures.</p>\n\n<h3>7. Data and Privacy</h3>\n<p>Information submitted through support tickets is stored and processed to facilitate IT support. Access to this data is restricted to the submitting user, assigned support workers, and organization administrators. QuickDesk does not sell or share personal data with third parties outside the scope of service delivery.</p>\n\n<h3>8. Applicable Law and Jurisdiction</h3>\n<p>These Terms and Conditions are governed by the laws of Portugal and applicable European Union regulations, including GDPR. Any disputes shall be subject to the exclusive jurisdiction of the competent courts of Portugal.</p>\n\n<h3>9. Right to Update Terms</h3>\n<p>QuickDesk reserves the right to modify these Terms and Conditions at any time. Users will be notified of material changes and may be required to re-accept updated terms before continuing to use the platform.</p>"
+    }
+  },
+  "webAuthnPolicyRpEntityName": "keycloak",
+  "webAuthnPolicySignatureAlgorithms": [
+    "ES256",
+    "RS256"
+  ],
+  "webAuthnPolicyRpId": "",
+  "webAuthnPolicyAttestationConveyancePreference": "not specified",
+  "webAuthnPolicyAuthenticatorAttachment": "not specified",
+  "webAuthnPolicyRequireResidentKey": "not specified",
+  "webAuthnPolicyUserVerificationRequirement": "not specified",
+  "webAuthnPolicyCreateTimeout": 0,
+  "webAuthnPolicyAvoidSameAuthenticatorRegister": false,
+  "webAuthnPolicyAcceptableAaguids": [],
+  "webAuthnPolicyExtraOrigins": [],
+  "webAuthnPolicyPasswordlessRpEntityName": "keycloak",
+  "webAuthnPolicyPasswordlessSignatureAlgorithms": [
+    "ES256",
+    "RS256"
+  ],
+  "webAuthnPolicyPasswordlessRpId": "",
+  "webAuthnPolicyPasswordlessAttestationConveyancePreference": "not specified",
+  "webAuthnPolicyPasswordlessAuthenticatorAttachment": "not specified",
+  "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
+  "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
+  "webAuthnPolicyPasswordlessCreateTimeout": 0,
+  "webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister": false,
+  "webAuthnPolicyPasswordlessAcceptableAaguids": [],
+  "webAuthnPolicyPasswordlessExtraOrigins": [],
+  "users": [
+    {
+      "id": "ecbef710-deeb-4bcb-bff6-9edad950fc28",
+      "username": "service-account-quickdesk-backend",
+      "emailVerified": false,
+      "enabled": true,
+      "createdTimestamp": 1763915548686,
+      "totp": false,
+      "serviceAccountClientId": "quickdesk-backend",
+      "credentials": [],
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-quickdeskit_realm"
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "view-realm",
+          "impersonation",
+          "manage-clients",
+          "query-realms",
+          "view-authorization",
+          "manage-realm",
+          "manage-authorization",
+          "manage-users",
+          "manage-identity-providers",
+          "query-groups",
+          "query-clients",
+          "manage-events",
+          "view-users",
+          "view-events",
+          "view-identity-providers",
+          "query-users",
+          "realm-admin",
+          "view-clients",
+          "create-client"
+        ],
+        "broker": [
+          "read-token"
+        ],
+        "account": [
+          "view-consent",
+          "manage-consent",
+          "delete-account",
+          "view-profile",
+          "manage-account",
+          "view-applications",
+          "view-groups",
+          "manage-account-links"
+        ]
+      },
+      "notBefore": 0,
+      "groups": []
+    }
+  ],
+  "scopeMappings": [
+    {
+      "clientScope": "offline_access",
+      "roles": [
+        "offline_access"
+      ]
+    }
+  ],
+  "clientScopeMappings": {
+    "account": [
+      {
+        "client": "account-console",
+        "roles": [
+          "manage-account",
+          "view-groups"
+        ]
+      }
+    ]
+  },
+  "clients": [
+    {
+      "id": "38ffeb7f-6f0e-40ea-b77e-b33d8b3d933d",
+      "clientId": "QuickDesk-frontend",
+      "name": "QuickDesk-frontend",
+      "description": "Frontend Da nossa aplicacao em React e Vite",
+      "rootUrl": "http://localhost:5173/",
+      "adminUrl": "http://localhost:5173/",
+      "baseUrl": "http://localhost:5173/",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "https://quickdesk.online/*"
+      ],
+      "webOrigins": [
+        "https://quickdesk.online"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "backchannel.logout.session.required": "true",
+        "standard.token.exchange.enabled": "false",
+        "frontchannel.logout.session.required": "true",
+        "post.logout.redirect.uris": "https://quickdesk.online/*",
+        "display.on.consent.screen": "false",
+        "oauth2.device.authorization.grant.enabled": "true",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "protocolMappers": [
+        {
+          "id": "97f750bb-d62c-437c-a689-9b2fb46d4d8a",
+          "name": "client roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-client-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "foo",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "resource_access.${client_id}.roles",
+            "jsonType.label": "String",
+            "multivalued": "true"
+          }
+        },
+        {
+          "id": "69bee703-86c2-48c8-b731-a0adcd67dbd8",
+          "name": "audience resolve",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-resolve-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "id": "53c2e604-80b2-4847-b91b-b6699b1993b5",
+          "name": "auth_time",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "AUTH_TIME",
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "auth_time",
+            "jsonType.label": "long"
+          }
+        },
+        {
+          "id": "5aa7fbca-f99b-4559-9ac0-0f18d2102055",
+          "name": "email verified",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "emailVerified",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "email_verified",
+            "jsonType.label": "boolean"
+          }
+        },
+        {
+          "id": "e3fc8013-c873-433d-bdaa-78dabb9d354c",
+          "name": "acr loa level",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-acr-mapper",
+          "consentRequired": false,
+          "config": {
+            "id.token.claim": "true",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "id": "f53d82b0-cb71-40ef-9dad-7a3196b4f403",
+          "name": "family name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "lastName",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "family_name",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "a53905a9-34b2-4f6f-98ac-8907b67a3632",
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "email",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "email",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "38687caf-ca6d-4c1a-ade6-8119a384834e",
+          "name": "address",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-address-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute.formatted": "formatted",
+            "user.attribute.country": "country",
+            "introspection.token.claim": "true",
+            "user.attribute.postal_code": "postal_code",
+            "userinfo.token.claim": "true",
+            "user.attribute.street": "street",
+            "id.token.claim": "true",
+            "user.attribute.region": "region",
+            "access.token.claim": "true",
+            "user.attribute.locality": "locality"
+          }
+        },
+        {
+          "id": "33392f21-1d9f-43a0-8f23-1d91ea3a56d8",
+          "name": "allowed web origins",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-allowed-origins-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "id": "64d351bf-b0fe-4173-9ad4-97253cf74080",
+          "name": "birthdate",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "birthdate",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "birthdate",
+            "jsonType.label": "String"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "phone",
+        "offline_access"
+      ]
+    },
+    {
+      "id": "884ee065-4ced-4971-ac2f-ee55ecb77ee1",
+      "clientId": "account",
+      "name": "${client_account}",
+      "rootUrl": "${authBaseUrl}",
+      "baseUrl": "/realms/QuickDeskIT_REALM/account/",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "/realms/QuickDeskIT_REALM/account/*"
+      ],
+      "webOrigins": [],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "post.logout.redirect.uris": "+"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": false,
+      "nodeReRegistrationTimeout": 0,
+      "defaultClientScopes": [],
+      "optionalClientScopes": []
+    },
+    {
+      "id": "69e68447-e0e3-447b-81d1-7857b3495a04",
+      "clientId": "account-console",
+      "name": "${client_account-console}",
+      "rootUrl": "${authBaseUrl}",
+      "baseUrl": "/realms/QuickDeskIT_REALM/account/",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "/realms/QuickDeskIT_REALM/account/*"
+      ],
+      "webOrigins": [],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "post.logout.redirect.uris": "+",
+        "pkce.code.challenge.method": "S256"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": false,
+      "nodeReRegistrationTimeout": 0,
+      "protocolMappers": [
+        {
+          "id": "253ccaa1-2ef3-4801-aa48-f315e592ace3",
+          "name": "audience resolve",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-resolve-mapper",
+          "consentRequired": false,
+          "config": {}
+        }
+      ],
+      "defaultClientScopes": [],
+      "optionalClientScopes": []
+    },
+    {
+      "id": "511ace00-730d-4ab9-b7bc-50753cc35b05",
+      "clientId": "admin-cli",
+      "name": "${client_admin-cli}",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [],
+      "webOrigins": [],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "client.use.lightweight.access.token.enabled": "true",
+        "post.logout.redirect.uris": "+"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": 0,
+      "defaultClientScopes": [],
+      "optionalClientScopes": []
+    },
+    {
+      "id": "bf02d776-dc2d-44ec-9135-f664c19a0e66",
+      "clientId": "broker",
+      "name": "${client_broker}",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [],
+      "webOrigins": [],
+      "notBefore": 0,
+      "bearerOnly": true,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "true",
+        "post.logout.redirect.uris": "+"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": false,
+      "nodeReRegistrationTimeout": 0,
+      "defaultClientScopes": [],
+      "optionalClientScopes": []
+    },
+    {
+      "id": "ff42cfbb-5f57-420f-ad48-afbb5cec1697",
+      "clientId": "quickdesk-backend",
+      "name": "quickdesk-backend",
+      "description": "backend client para o keycloak , ele vai ser confidential , assim ja pode manipularar users com seguranca",
+      "rootUrl": "",
+      "adminUrl": "",
+      "baseUrl": "",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "6TE7m4Ep4A3koA68q9t8SiEj5XlGmvs5",
+      "redirectUris": [
+        "/*"
+      ],
+      "webOrigins": [
+        "/*"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "client.secret.creation.time": "1764174792",
+        "backchannel.logout.session.required": "true",
+        "standard.token.exchange.enabled": "false",
+        "post.logout.redirect.uris": "+",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "dpop.bound.access.tokens": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "phone",
+        "offline_access"
+      ]
+    },
+    {
+      "id": "e94a40cc-b907-4017-a7a7-01dc7a6f6a6d",
+      "clientId": "realm-management",
+      "name": "${client_realm-management}",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [],
+      "webOrigins": [],
+      "notBefore": 0,
+      "bearerOnly": true,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "true",
+        "post.logout.redirect.uris": "+"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": false,
+      "nodeReRegistrationTimeout": 0,
+      "defaultClientScopes": [],
+      "optionalClientScopes": []
+    },
+    {
+      "id": "669af53d-1573-43ee-bddd-863e134bf5b3",
+      "clientId": "security-admin-console",
+      "name": "${client_security-admin-console}",
+      "rootUrl": "${authAdminUrl}",
+      "baseUrl": "/admin/QuickDeskIT_REALM/console/",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "/admin/QuickDeskIT_REALM/console/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "realm_client": "false",
+        "client.use.lightweight.access.token.enabled": "true",
+        "post.logout.redirect.uris": "+",
+        "pkce.code.challenge.method": "S256"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": 0,
+      "protocolMappers": [
+        {
+          "id": "30759044-aafc-4a3d-b282-76accc9dbec9",
+          "name": "locale",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "locale",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "locale",
+            "jsonType.label": "String"
+          }
+        }
+      ],
+      "defaultClientScopes": [],
+      "optionalClientScopes": []
+    }
+  ],
+  "clientScopes": [
+    {
+      "id": "1e759669-3648-427b-861d-53dc324bd2db",
+      "name": "web-origins",
+      "description": "OpenID Connect scope for add allowed web origins to the access token",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "false",
+        "consent.screen.text": "",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "id": "6b693404-e569-4eb1-a7fb-0358a06e60b7",
+      "name": "phone",
+      "description": "OpenID Connect built-in scope: phone",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "consent.screen.text": "${phoneScopeConsentText}",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "id": "db098a52-064c-4b41-bcb4-e68fd2a53f2f",
+      "name": "profile",
+      "description": "OpenID Connect built-in scope: profile",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "consent.screen.text": "${profileScopeConsentText}",
+        "display.on.consent.screen": "true"
+      },
+      "protocolMappers": [
+        {
+          "id": "943e4c4b-bbfd-4e20-9448-fa6fbbc6bbea",
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "email",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "email",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "01367e86-9361-4905-ab62-88689015945b",
+          "name": "nickname",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "nickname",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "nickname",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "c2ac621f-061c-42e3-b6f1-b8662527b863",
+          "name": "middle name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "middleName",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "middle_name",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "53018876-853f-4bcd-92ed-90d2bbdd11e6",
+          "name": "allowed web origins",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-allowed-origins-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "id": "1430bac7-67e3-4712-b651-cf3aeb6e0cae",
+          "name": "email verified",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "emailVerified",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "email_verified",
+            "jsonType.label": "boolean"
+          }
+        },
+        {
+          "id": "81112c1f-d311-43bc-81bc-62abcb25eb74",
+          "name": "gender",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "gender",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "gender",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "a09c2d4c-3cc4-4b3a-9abd-f758569ffef4",
+          "name": "family name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "lastName",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "family_name",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "2a96d4f9-e109-4d62-bde9-237d66206bf6",
+          "name": "profile",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "profile",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "profile",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "26a935a0-d7c7-4800-8d89-6c2411102e63",
+          "name": "phone number verified",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "phoneNumberVerified",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "phone_number_verified",
+            "jsonType.label": "boolean"
+          }
+        },
+        {
+          "id": "7a234be1-976f-41e1-8eae-f57ee54d319e",
+          "name": "acr loa level",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-acr-mapper",
+          "consentRequired": false,
+          "config": {
+            "id.token.claim": "true",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "id": "19b29fc2-7b66-4e57-8ab8-aa22fb7738c2",
+          "name": "upn",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "username",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "upn",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "5da4cc50-79c2-456c-a712-8cd7da7f7ffd",
+          "name": "website",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "website",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "website",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "06dbf488-39db-4744-b85e-8dd924894ee1",
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "multivalued": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "foo",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "groups",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "d9e6c90c-085a-45d2-85d3-80de75e7a1c2",
+          "name": "given name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "firstName",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "given_name",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "a7b7d4bd-7a62-4c3f-8167-04f1fb0fb040",
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "foo",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true"
+          }
+        },
+        {
+          "id": "3df8ef77-037c-402f-9be4-cccde966a404",
+          "name": "client roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-client-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "foo",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "resource_access.${client_id}.roles",
+            "jsonType.label": "String",
+            "multivalued": "true"
+          }
+        },
+        {
+          "id": "1bf4c646-c738-45fe-87fb-628049670b4e",
+          "name": "full name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-full-name-mapper",
+          "consentRequired": false,
+          "config": {
+            "id.token.claim": "true",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "id": "24394316-66c5-48a0-b672-168c5197c859",
+          "name": "gss delegation credential",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "gss_delegation_credential",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "gss_delegation_credential",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "5ad99493-02ab-4f33-9662-323a8873dfcb",
+          "name": "audience resolve",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-resolve-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "id": "eacde4c8-7f0c-4de4-aa0a-9804a50ce8ac",
+          "name": "locale",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "locale",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "locale",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "637c9eef-f635-4e8f-a899-72ba3b43204d",
+          "name": "username",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "username",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "preferred_username",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "e1decece-72e7-4138-8205-e0bf910278f2",
+          "name": "zoneinfo",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "zoneinfo",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "zoneinfo",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "2c7ad554-57df-4207-8b80-ef3610accf19",
+          "name": "updated at",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "updatedAt",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "updated_at",
+            "jsonType.label": "long"
+          }
+        },
+        {
+          "id": "1cdfbd6c-98c7-4e0e-94c3-f441e7eb3f93",
+          "name": "phone number",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "phoneNumber",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "phone_number",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "6db35ea2-7956-4796-9a91-818395ddea45",
+          "name": "picture",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "picture",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "picture",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "b2e282b4-afc5-4f9c-befe-1f1ea5469838",
+          "name": "sub",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-sub-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "id": "45fd69a1-6409-49fb-8c67-939a1555d436",
+          "name": "auth_time",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "AUTH_TIME",
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "auth_time",
+            "jsonType.label": "long"
+          }
+        },
+        {
+          "id": "02979def-eb4f-43ea-b0b8-a072aadd8800",
+          "name": "Impersonator Username",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "IMPERSONATOR_USERNAME",
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "impersonator.username",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "2f11fa00-f38c-4704-85e4-75b7dcf64f2d",
+          "name": "address",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-address-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute.formatted": "formatted",
+            "user.attribute.country": "country",
+            "introspection.token.claim": "true",
+            "user.attribute.postal_code": "postal_code",
+            "userinfo.token.claim": "true",
+            "user.attribute.street": "street",
+            "id.token.claim": "true",
+            "user.attribute.region": "region",
+            "access.token.claim": "true",
+            "user.attribute.locality": "locality"
+          }
+        },
+        {
+          "id": "9e655a47-8d2a-491a-ae82-149e9583602c",
+          "name": "birthdate",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "user.attribute": "birthdate",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "birthdate",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "62bf317a-36b5-4cad-aab7-d41c54e546bd",
+          "name": "Impersonator User ID",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "IMPERSONATOR_ID",
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "impersonator.id",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c6de0303-ff9b-4c79-94d1-56923fef6eaf",
+      "name": "offline_access",
+      "description": "OpenID Connect built-in scope: offline_access",
+      "protocol": "openid-connect",
+      "attributes": {
+        "consent.screen.text": "${offlineAccessScopeConsentText}",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "id": "0e7be8ca-2527-4893-9892-dba9e2cf90e3",
+      "name": "roles",
+      "description": "OpenID Connect scope for add user roles to the access token",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "false",
+        "consent.screen.text": "${rolesScopeConsentText}",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "id": "1020c5af-e651-4624-b73d-3721dc00496f",
+      "name": "email",
+      "description": "OpenID Connect built-in scope: email",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "consent.screen.text": "${emailScopeConsentText}",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "id": "7bc782b2-2cbd-4496-ac1a-0a56a0f94bca",
+      "name": "acr",
+      "description": "OpenID Connect scope for add acr (authentication context class reference) to the token",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "false",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "id": "2d569c7f-56e2-4387-bc3f-6e56a6d2326a",
+      "name": "basic",
+      "description": "OpenID Connect scope for add all basic claims to the token",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "false",
+        "display.on.consent.screen": "false"
+      }
+    }
+  ],
+  "defaultDefaultClientScopes": [
+    "profile",
+    "email",
+    "roles",
+    "web-origins",
+    "acr",
+    "basic"
+  ],
+  "defaultOptionalClientScopes": [
+    "offline_access",
+    "phone"
+  ],
+  "browserSecurityHeaders": {
+    "contentSecurityPolicyReportOnly": "",
+    "xContentTypeOptions": "nosniff",
+    "referrerPolicy": "no-referrer",
+    "xRobotsTag": "none",
+    "xFrameOptions": "SAMEORIGIN",
+    "contentSecurityPolicy": "frame-src 'self'; frame-ancestors 'self'; object-src 'none';",
+    "strictTransportSecurity": "max-age=31536000; includeSubDomains"
+  },
+  "smtpServer": {
+    "allowutf8": "",
+    "debug": "false",
+    "replyToDisplayName": "",
+    "starttls": "true",
+    "auth": "true",
+    "envelopeFrom": "",
+    "ssl": "false",
+    "password": "ooqyxqnjkqrxtxqn",
+    "port": "587",
+    "host": "smtp.gmail.com",
+    "replyTo": "",
+    "from": "quickdesk.help.app@gmail.com",
+    "fromDisplayName": "QuickDesk Help",
+    "authType": "basic",
+    "user": "quickdesk.help.app@gmail.com"
+  },
+  "loginTheme": "acme-theme",
+  "accountTheme": "",
+  "adminTheme": "",
+  "emailTheme": "acme-theme",
+  "eventsEnabled": false,
+  "eventsListeners": [
+    "jboss-logging"
+  ],
+  "enabledEventTypes": [],
+  "adminEventsEnabled": false,
+  "adminEventsDetailsEnabled": false,
+  "identityProviders": [],
+  "identityProviderMappers": [],
+  "components": {
+    "org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy": [
+      {
+        "id": "04587541-8f0d-479a-897b-a4e4d6a789d4",
+        "name": "Consent Required",
+        "providerId": "consent-required",
+        "subType": "anonymous",
+        "subComponents": {},
+        "config": {}
+      },
+      {
+        "id": "96cf6d47-535b-460e-bd5d-1ab7944d8f7a",
+        "name": "Max Clients Limit",
+        "providerId": "max-clients",
+        "subType": "anonymous",
+        "subComponents": {},
+        "config": {
+          "max-clients": [
+            "200"
+          ]
+        }
+      },
+      {
+        "id": "2bf08859-b006-43f9-a0f2-b8b20a11dd98",
+        "name": "Full Scope Disabled",
+        "providerId": "scope",
+        "subType": "anonymous",
+        "subComponents": {},
+        "config": {}
+      },
+      {
+        "id": "44d05c9c-9036-46f8-8dda-d5729e0d4959",
+        "name": "Allowed Protocol Mapper Types",
+        "providerId": "allowed-protocol-mappers",
+        "subType": "anonymous",
+        "subComponents": {},
+        "config": {
+          "allowed-protocol-mapper-types": [
+            "saml-role-list-mapper",
+            "saml-user-attribute-mapper",
+            "oidc-usermodel-property-mapper",
+            "oidc-full-name-mapper",
+            "oidc-address-mapper",
+            "saml-user-property-mapper",
+            "oidc-usermodel-attribute-mapper",
+            "oidc-sha256-pairwise-sub-mapper"
+          ]
+        }
+      },
+      {
+        "id": "0c646994-e67b-45c0-83f6-665a2d623d6a",
+        "name": "Allowed Protocol Mapper Types",
+        "providerId": "allowed-protocol-mappers",
+        "subType": "authenticated",
+        "subComponents": {},
+        "config": {
+          "allowed-protocol-mapper-types": [
+            "oidc-full-name-mapper",
+            "saml-user-attribute-mapper",
+            "oidc-usermodel-attribute-mapper",
+            "oidc-address-mapper",
+            "oidc-usermodel-property-mapper",
+            "oidc-sha256-pairwise-sub-mapper",
+            "saml-role-list-mapper",
+            "saml-user-property-mapper"
+          ]
+        }
+      },
+      {
+        "id": "df8b2f97-7340-4b1d-b0b5-abd6933fc3cb",
+        "name": "Allowed Client Scopes",
+        "providerId": "allowed-client-templates",
+        "subType": "anonymous",
+        "subComponents": {},
+        "config": {
+          "allow-default-scopes": [
+            "true"
+          ]
+        }
+      },
+      {
+        "id": "175fc473-0af2-424e-a7b7-16797aecb2ce",
+        "name": "Allowed Client Scopes",
+        "providerId": "allowed-client-templates",
+        "subType": "authenticated",
+        "subComponents": {},
+        "config": {
+          "allow-default-scopes": [
+            "true"
+          ]
+        }
+      },
+      {
+        "id": "6cbb1d7b-dab0-4501-a9de-4c8678a34fd3",
+        "name": "Trusted Hosts",
+        "providerId": "trusted-hosts",
+        "subType": "anonymous",
+        "subComponents": {},
+        "config": {
+          "host-sending-registration-request-must-match": [
+            "true"
+          ],
+          "client-uris-must-match": [
+            "true"
+          ]
+        }
+      }
+    ],
+    "org.keycloak.keys.KeyProvider": [
+      {
+        "id": "085bedb2-b2ff-4021-b9b3-0bc465ff939d",
+        "name": "rsa-generated",
+        "providerId": "rsa-generated",
+        "subComponents": {},
+        "config": {
+          "privateKey": [
+            "MIIEowIBAAKCAQEAliNgBaPqq5MKKnBu1RffZlpEYOoa2DmuDQRSsKX0ZsJCZf13k7fZP6tw59J8whuMnrTZzayPdhZyWFyyEfx8IqI1edi4295He2E6CFp0oK3nu2fGo6Da9Cc2F1r4rLBQJ+Bwj5vnYZ2yPwMQnyh7lSzh+S28nufF2Eg3UFE+jxx96jMge+/h5oadI3YCEEJ3uZmR+uLt8KTTL88tw/Ectzp6XwLoXwCn8v139JCl3320lH91zGmRHkwRMm6GXFmF8ladVD/CIQ/6HQpYlv6WrLvevRX9FTp3PEoPn/xSofad3xoMd8teqv2ggXga0G5HkAOvTPKMbRxtAZowHPlqIQIDAQABAoIBAAOEhansKsHlWo4e/0HH4uiTgdmhcoqRY2YTrVpNMRo9P/ACzcvsuU7YFfegg2LK4XMQeq/qdJwIL5qpZVStjT0EfutBbCdeoF8gKotqjyP6nxzRdCJ+UNL6njZS39Ov99jPVePPe87aMoRubnPEL40RtaOwciRo+sYz/vPHS4dv0sLciKh5w6VSFmed3bsafNXw8K9kI8Zy4EvYPiKGEO22nivHckhEyth+qY8GPU8gw6sNMMO/5JxKJrsy+CzQ3TYFmGWSvhHyjvnSEGwt16r9c3lUZFMKomSn/wYz6Le8FRAMglMjTOnH3VpR/AV5PSwDRvGLSz/QbhYquYolHGkCgYEAzbpjxa+4Poyrrj0bRn1KEftEJ/c6XBh50BuVGzAp+BTYS/zTjQuBN086LF0SQ7FtW1cr/mB0cSYkkKlSZIurk+wBbGbVrSOpHM018XIHtumvHa1RXWNmF4qHiNowTe1GxI1qZW997UlHRXyfb7J6N2EvuEFov6cVq/N4uvC6UR0CgYEAutN7EvB9+V1mm5azNB5QBPlOjriUc7yM63OAWU5OHJXJ0Ul9nzqk2YrrjKpIj3d+AGhybILwUDRhWcxD1SjI8yCfpUVAy28q25TYcnDcjsNyYGZm5qU/wMLIqkBDvL3j0PYPnxaz977HlsHvXm6vrvFRA1QwY3ijUlYaK8EFEdUCgYAVNTW711WC/TVljN8W8SuFlwV7qTzW6Z8FGRLR7rEk5eE2VCXq0FjNvtkcYavUVqITXHUokADw+SGj2BCqVMunQBkVd7RnWNnCIlWBQmQRMx3eTVOp8OlBXAKE1RlNrzwwXvOs6UVuBLPYMfStqxR2SQqGUBfgSfUt+LdlbhOG8QKBgQCNdcnv2kcYhL9HugDwyq7+RSNVb6+APtlZAnjBpkgA3u4UWRgUc9wUmFqohNsyPmEav/s77J03raG007Tc9ufJJ/+ZrWlVYFRMNVT6ujhWpOi6027A34j5VMOKHeTsSb/xHg9P/2m/giYwIaI0l4zQ4wnbgmitONA5bNaeIKXNDQKBgHRevAHmrFu1m5VL8t7ZO//kCqlrFxZ8hqlwwaLnfBFRcj5MXzrWUdtufTT8FSvNvI+GiL4pukRoKhJ4v2z0FUpQrRhq/xjJHfzUozO9U+fo5/H78phRmodNBod4sbA0bNJril7I8iuLNfGyEAdapCRJfqRTZ3w6gwq1bURoJc/t"
+          ],
+          "keyUse": [
+            "SIG"
+          ],
+          "certificate": [
+            "MIICsTCCAZkCBgGawPZNgTANBgkqhkiG9w0BAQsFADAcMRowGAYDVQQDDBFRdWlja0Rlc2tJVF9SRUFMTTAeFw0yNTExMjYxNjE3MzhaFw0zNTExMjYxNjE5MThaMBwxGjAYBgNVBAMMEVF1aWNrRGVza0lUX1JFQUxNMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAliNgBaPqq5MKKnBu1RffZlpEYOoa2DmuDQRSsKX0ZsJCZf13k7fZP6tw59J8whuMnrTZzayPdhZyWFyyEfx8IqI1edi4295He2E6CFp0oK3nu2fGo6Da9Cc2F1r4rLBQJ+Bwj5vnYZ2yPwMQnyh7lSzh+S28nufF2Eg3UFE+jxx96jMge+/h5oadI3YCEEJ3uZmR+uLt8KTTL88tw/Ectzp6XwLoXwCn8v139JCl3320lH91zGmRHkwRMm6GXFmF8ladVD/CIQ/6HQpYlv6WrLvevRX9FTp3PEoPn/xSofad3xoMd8teqv2ggXga0G5HkAOvTPKMbRxtAZowHPlqIQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQAGp+LXrFDIVL6PMe9epVXvHaP9KpBFvCikpf9A4SodsbrFwENma2O/ZfSZuCwU7A5LsbFglUawPAVP9XkgbKnhfJ5oY1NHe+FmiVJHz8YYxf/r2ZQvo8Xi8+RwOGXv/omHEAbtGKioit1kosfrftJdNKNqUEQKJzlZhn9OjS/adeVS1wSw0F2RSSQlo6jVtsKBQIMi2/EbVEXa3OC+Aj7LQ59C1e1ylv71b8t1gL7o9UMn1hMiboy45wuJisQVCqtkUhfXTtZoncOmlR3W+4+jclOd8Gv2AHAk2d3o4y5XpytTSJU+8jX9a16wzDwhHnl4waO0IIAS9gRdoxWuxwcy"
+          ],
+          "priority": [
+            "100"
+          ]
+        }
+      },
+      {
+        "id": "4f625b94-fb4f-474d-bb34-dda1a5d4c206",
+        "name": "rsa-enc-generated",
+        "providerId": "rsa-enc-generated",
+        "subComponents": {},
+        "config": {
+          "privateKey": [
+            "MIIEpAIBAAKCAQEA2YeHvLZp9jjaq5jLl6i+PPMPwHaaWu5+el20UxzktESm3fLeNXEWWBVIXzFAFttveZ65y+uXAEJiuvkrqy9N40WkjNI3/S/+lJBC+iS5tsf6HUlwiYXVbQ84n4e6j1BBOlLiXqZTo2iv+rilDg4IGsXTchSAEximksP1ZCM9m/aBNnA7UBNAaKHyLVnkYqO75/w0FSfPRkVpqkZOheFcezk1FjiPmWM84xmLXwij+b9aQpuvj23zyNKtOQoCm2bRkfxKeR9iwU5lYdx8WBbrP6FvK+06LrO++coq2thEzCxb3ysA8mb2WfolDKD6ILeGnutuHEXEKVWBNnsqZi6xPQIDAQABAoIBABUXxhWKRJ+/pz3bZ5Em/NIRKZZaictxHn+EEDpnmKpS5oaqswRQmRTlH2rnmNTT5gJ6MymZsxSEhhP7mac+7i5bBZfdbINsViMWvVU0dB5L/tiR00vqgnr8Q7Eoap0p8DaVFzvhT0aO81LRo7jyAF7ZjuVxenJ07KCvnV8JPG31HTsHDocBv3FPx9/WOC5FBi+cYCS1JBSqx7iCNDTUOnFu6kubrs4gIj6HlFRbMuJuAtJIcTe0YV/y28Ctnzwoe/p6vJ5tjfRnf9kORkVedG79swm5WpN5pcNr3894Ho0s+drTcfkva1GnbsWzXH9LFQIxTQH73QQ0SxkLk02sMWsCgYEA8D6pqWei7mSsDtW4AVRVKkJnRlC9kPXvRNSbs2Gd9et6zI1CqXrepQATUSdbrijWPBGasrBrWA9OcCH2KpuxDGeMXq9yHowpD+tKYFtag5ezsTzs2qxQysXR6iDeZuLDdLtjdOnnZoHQCPMrjMLqLTlZrScXwqUIAmHWWvCprs8CgYEA58uDBIcUphYepfUuNAHzlrC5fyZhti/+anl8TdJCsQAYfrXnv8oqQtHnZTyrdAquuPH0fHc6KDrR273dw/yGhJW0oqiQF4b6gGCM6bToG58dT08tiHqHX+8SQqxSjwDJeEdU614RA9AvTX1FZn3g8SuTCOaWq9YKXp+Fn32YwjMCgYEAo4BiAzLPBiNpnacB1ZXJaDtNAePNP6zArD1twcU7tbQPHMs+hQ1kHTNR8jcxA/Qy6Sqp99ZtF79DCLl0SUcwVVrbg00wA24sO/NL6QwDK+/AkWz/XUtMqNO8qvS3p5nIn9cwNs9Bdtf99zlXeDLnIOQZDei/GO8r5kMjmTyUnq0CgYEAla7tJ3JXmj00g3UF5h3QgGIVF4/gj3cEsxtKczKxUH3AU6sCQe66RbYo2E5KZcA0Pkg42ltf2fTJ6j38xIABGgNWx6dUjWzjvR0cQhtJu/SPR9TYkYaWfxPyVc3T7nbSo3Jk2y0+jZjVwxN/SoVFSlgaNig56jNpNNuMvYasq9MCgYBZL6iVZWMNoTPJYphF7ObZ5WKrY2tfCfrkbzQrOfd61NMfOajlJdeXsYIvuHEVLU2LxvvXbDRG2e7cm/xss/PlE3HdTLQ8yyB59chlD2ujq6SFFe/YvQOGhaEIUxkAVYzhTVKpjat1yvdU54c3VpxNDYQCeNqNd6vgZkmlS4F9rw=="
+          ],
+          "keyUse": [
+            "ENC"
+          ],
+          "certificate": [
+            "MIICsTCCAZkCBgGawPZN0DANBgkqhkiG9w0BAQsFADAcMRowGAYDVQQDDBFRdWlja0Rlc2tJVF9SRUFMTTAeFw0yNTExMjYxNjE3MzhaFw0zNTExMjYxNjE5MThaMBwxGjAYBgNVBAMMEVF1aWNrRGVza0lUX1JFQUxNMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2YeHvLZp9jjaq5jLl6i+PPMPwHaaWu5+el20UxzktESm3fLeNXEWWBVIXzFAFttveZ65y+uXAEJiuvkrqy9N40WkjNI3/S/+lJBC+iS5tsf6HUlwiYXVbQ84n4e6j1BBOlLiXqZTo2iv+rilDg4IGsXTchSAEximksP1ZCM9m/aBNnA7UBNAaKHyLVnkYqO75/w0FSfPRkVpqkZOheFcezk1FjiPmWM84xmLXwij+b9aQpuvj23zyNKtOQoCm2bRkfxKeR9iwU5lYdx8WBbrP6FvK+06LrO++coq2thEzCxb3ysA8mb2WfolDKD6ILeGnutuHEXEKVWBNnsqZi6xPQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQAe3r4a6OidMS4fWIQ2bNnT5q/YOzdf4/4rI57FUKzdajyeSagC3S7zSeJGXnr055+i8ooqTdOcDmA8xmTovqf0m7drGAO1HAI+fToBCb1aXFlHiFmlZfyNrOVeFeqG4k7272PqE7vvjlOrmoCl/XoL0Dg6lEYoGMV1S2SlwWI+QaJWRuny3TWsVcUdam3Z3drqfRgRJLTm3nyTJ+hYtufFV+e0ksRYtiCD2KPQxRM/DXFYincRQxmW6+xs35X5A2x0U/7Xry5tnlruCBPEHjhYII2NHgiRsrLAgYVIWF7PvoDpGVlCqO6VLTIKqHrUh3Vk9V9arRzYWl2R6l3Vjnp0"
+          ],
+          "priority": [
+            "100"
+          ],
+          "algorithm": [
+            "RSA-OAEP"
+          ]
+        }
+      },
+      {
+        "id": "9c3a4ae7-7e7f-412b-88fe-2a3b47399619",
+        "name": "aes-generated",
+        "providerId": "aes-generated",
+        "subComponents": {},
+        "config": {
+          "kid": [
+            "822397aa-294e-44da-bf03-d96ce7fdb393"
+          ],
+          "secret": [
+            "cYF3Kz8X0hetlckXfFPuyQ"
+          ],
+          "priority": [
+            "100"
+          ]
+        }
+      },
+      {
+        "id": "b5f1ee6f-e431-4080-be7c-d222c4f404b4",
+        "name": "hmac-generated-hs512",
+        "providerId": "hmac-generated",
+        "subComponents": {},
+        "config": {
+          "kid": [
+            "bf82e743-2c3a-4c4c-a03d-70580d125457"
+          ],
+          "secret": [
+            "IjlAH09zdcXNMAoPDB4_lgCOS2B1gWR2oATJ2Au1gM6SxJ2PPgpxaqQ18200SA3zCNFdY5XFtZJjCIFWGUvvDuGV8uEvxmJ4IbTT8N4YX4wCvGguwaDtiL6djCsWfNcpRRzOHlAjhfQ5jzWhdsG-bUgFOlg8c7UuEb6lOvNkojI"
+          ],
+          "priority": [
+            "100"
+          ],
+          "algorithm": [
+            "HS512"
+          ]
+        }
+      }
+    ]
+  },
+  "internationalizationEnabled": false,
+  "authenticationFlows": [
+    {
+      "id": "2b90143e-cacf-4684-87b8-fb667243caa0",
+      "alias": "Account verification options",
+      "description": "Method with which to verity the existing account",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "idp-email-verification",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "ALTERNATIVE",
+          "priority": 20,
+          "autheticatorFlow": true,
+          "flowAlias": "Verify Existing Account by Re-authentication",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "77868a71-c1e2-43c6-9048-a474abc40ba0",
+      "alias": "Browser - Conditional 2FA",
+      "description": "Flow to determine if any 2FA is required for the authentication",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-configured",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorConfig": "browser-conditional-credential",
+          "authenticator": "conditional-credential",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "auth-otp-form",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 30,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "webauthn-authenticator",
+          "authenticatorFlow": false,
+          "requirement": "DISABLED",
+          "priority": 40,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "auth-recovery-authn-code-form",
+          "authenticatorFlow": false,
+          "requirement": "DISABLED",
+          "priority": 50,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "542f5002-75b1-4148-ad16-e7af96282185",
+      "alias": "Browser - Conditional Organization",
+      "description": "Flow to determine if the organization identity-first login is to be used",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-configured",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "organization",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "93d8f487-3676-478a-8a78-2095b3eee0ff",
+      "alias": "Direct Grant - Conditional OTP",
+      "description": "Flow to determine if the OTP is required for the authentication",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-configured",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "direct-grant-validate-otp",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "a84de4cd-6c3d-48e6-9e56-267a62a66d5a",
+      "alias": "First Broker Login - Conditional Organization",
+      "description": "Flow to determine if the authenticator that adds organization members is to be used",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-configured",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "idp-add-organization-member",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "9816043b-fbc7-4ead-ae8d-f035661f69d8",
+      "alias": "First broker login - Conditional 2FA",
+      "description": "Flow to determine if any 2FA is required for the authentication",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-configured",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorConfig": "first-broker-login-conditional-credential",
+          "authenticator": "conditional-credential",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "auth-otp-form",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 30,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "webauthn-authenticator",
+          "authenticatorFlow": false,
+          "requirement": "DISABLED",
+          "priority": 40,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "auth-recovery-authn-code-form",
+          "authenticatorFlow": false,
+          "requirement": "DISABLED",
+          "priority": 50,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "be26267b-fde0-4397-b91f-7fd6747c27f9",
+      "alias": "Handle Existing Account",
+      "description": "Handle what to do if there is existing account with same email/username like authenticated identity provider",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "idp-confirm-link",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": true,
+          "flowAlias": "Account verification options",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "81418819-ff52-4509-a699-8148023d1d75",
+      "alias": "Organization",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 10,
+          "autheticatorFlow": true,
+          "flowAlias": "Browser - Conditional Organization",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "f7253ef4-cf67-414b-8e3b-2bb99315cddd",
+      "alias": "Reset - Conditional OTP",
+      "description": "Flow to determine if the OTP should be reset or not. Set to REQUIRED to force.",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-configured",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "reset-otp",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "7eba49cc-7aef-4cb1-a5da-f114ccd5226d",
+      "alias": "User creation or linking",
+      "description": "Flow for the existing/non-existing user alternatives",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticatorConfig": "create unique user config",
+          "authenticator": "idp-create-user-if-unique",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "ALTERNATIVE",
+          "priority": 20,
+          "autheticatorFlow": true,
+          "flowAlias": "Handle Existing Account",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "eb854e9c-2b61-454d-8c5a-15c3c7649570",
+      "alias": "Verify Existing Account by Re-authentication",
+      "description": "Reauthentication of existing account",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "idp-username-password-form",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 20,
+          "autheticatorFlow": true,
+          "flowAlias": "First broker login - Conditional 2FA",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "478b02d2-0037-4625-9ba5-140c8185a8c3",
+      "alias": "browser",
+      "description": "Browser based authentication",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-cookie",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "auth-spnego",
+          "authenticatorFlow": false,
+          "requirement": "DISABLED",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "identity-provider-redirector",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 25,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "ALTERNATIVE",
+          "priority": 26,
+          "autheticatorFlow": true,
+          "flowAlias": "Organization",
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "ALTERNATIVE",
+          "priority": 30,
+          "autheticatorFlow": true,
+          "flowAlias": "forms",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "3157c769-7404-451f-9ca3-0b6236102134",
+      "alias": "clients",
+      "description": "Base authentication for clients",
+      "providerId": "client-flow",
+      "topLevel": true,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "client-secret",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "client-jwt",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "client-secret-jwt",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 30,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "client-x509",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 40,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "9754c41f-8245-4526-9f12-a251f92bab31",
+      "alias": "direct grant",
+      "description": "OpenID Connect Resource Owner Grant",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "direct-grant-validate-username",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "direct-grant-validate-password",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 30,
+          "autheticatorFlow": true,
+          "flowAlias": "Direct Grant - Conditional OTP",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "5e84f6ad-11cf-4960-a3f0-560c93564307",
+      "alias": "docker auth",
+      "description": "Used by Docker clients to authenticate against the IDP",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "docker-http-basic-authenticator",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "a02fbb1d-8ac5-433b-92b1-a1ef2eed2b59",
+      "alias": "first broker login",
+      "description": "Actions taken after first broker login with identity provider account, which is not yet linked to any Keycloak account",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticatorConfig": "review profile config",
+          "authenticator": "idp-review-profile",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": true,
+          "flowAlias": "User creation or linking",
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 60,
+          "autheticatorFlow": true,
+          "flowAlias": "First Broker Login - Conditional Organization",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "b5b3da09-7de9-44c3-9a25-c1b1dc347492",
+      "alias": "forms",
+      "description": "Username, password, otp and other auth forms.",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-username-password-form",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 20,
+          "autheticatorFlow": true,
+          "flowAlias": "Browser - Conditional 2FA",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "c811c6ad-086e-4748-af3b-87964e02c9f3",
+      "alias": "registration",
+      "description": "Registration flow",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "registration-page-form",
+          "authenticatorFlow": true,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": true,
+          "flowAlias": "registration form",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "2a3e83d1-256f-44c3-b019-e1367bbda02c",
+      "alias": "registration form",
+      "description": "Registration form",
+      "providerId": "form-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "registration-user-creation",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "registration-password-action",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 50,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "registration-recaptcha-action",
+          "authenticatorFlow": false,
+          "requirement": "DISABLED",
+          "priority": 60,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "registration-terms-and-conditions",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 70,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "830086f7-68ce-4445-b90f-c89bede91c83",
+      "alias": "reset credentials",
+      "description": "Reset credentials for a user if they forgot their password or something",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "reset-credentials-choose-user",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "reset-credential-email",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "reset-password",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 30,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticatorFlow": true,
+          "requirement": "CONDITIONAL",
+          "priority": 40,
+          "autheticatorFlow": true,
+          "flowAlias": "Reset - Conditional OTP",
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "id": "1154aac1-a3ad-426f-b430-979daf6ae7a3",
+      "alias": "saml ecp",
+      "description": "SAML ECP Profile Authentication Flow",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "http-basic-authenticator",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    }
+  ],
+  "authenticatorConfig": [
+    {
+      "id": "c68f3e6d-5137-41c8-b2f6-e3a6b7d738cf",
+      "alias": "browser-conditional-credential",
+      "config": {
+        "credentials": "webauthn-passwordless"
+      }
+    },
+    {
+      "id": "89914f79-cd06-4e26-b130-497ee5eab14c",
+      "alias": "create unique user config",
+      "config": {
+        "require.password.update.after.registration": "false"
+      }
+    },
+    {
+      "id": "a575f6a6-1118-49d4-9ec6-e9f20fe06e73",
+      "alias": "first-broker-login-conditional-credential",
+      "config": {
+        "credentials": "webauthn-passwordless"
+      }
+    },
+    {
+      "id": "976c5f21-eefe-4557-a48b-185c3ff6cd4f",
+      "alias": "review profile config",
+      "config": {
+        "update.profile.on.first.login": "missing"
+      }
+    }
+  ],
+  "requiredActions": [
+    {
+      "alias": "delete_account",
+      "name": "Delete Account",
+      "providerId": "delete_account",
+      "enabled": false,
+      "defaultAction": false,
+      "priority": 60,
+      "config": {}
+    },
+    {
+      "alias": "VERIFY_EMAIL",
+      "name": "Verify Email",
+      "providerId": "VERIFY_EMAIL",
+      "enabled": true,
+      "defaultAction": true,
+      "priority": 61,
+      "config": {}
+    },
+    {
+      "alias": "UPDATE_PASSWORD",
+      "name": "Update Password",
+      "providerId": "UPDATE_PASSWORD",
+      "enabled": true,
+      "defaultAction": false,
+      "priority": 62,
+      "config": {}
+    },
+    {
+      "alias": "TERMS_AND_CONDITIONS",
+      "name": "Terms and Conditions",
+      "providerId": "TERMS_AND_CONDITIONS",
+      "enabled": true,
+      "defaultAction": true,
+      "priority": 20,
+      "config": {}
+    }
+  ],
+  "browserFlow": "browser",
+  "registrationFlow": "registration",
+  "directGrantFlow": "direct grant",
+  "resetCredentialsFlow": "reset credentials",
+  "clientAuthenticationFlow": "clients",
+  "dockerAuthenticationFlow": "docker auth",
+  "firstBrokerLoginFlow": "first broker login",
+  "attributes": {
+    "cibaBackchannelTokenDeliveryMode": "poll",
+    "cibaAuthRequestedUserHint": "login_hint",
+    "clientOfflineSessionMaxLifespan": "0",
+    "oauth2DevicePollingInterval": "5",
+    "clientSessionIdleTimeout": "0",
+    "revokeRefreshToken": "false",
+    "clientOfflineSessionIdleTimeout": "0",
+    "cibaInterval": "5",
+    "realmReusableOtpCode": "false",
+    "cibaExpiresIn": "120",
+    "oauth2DeviceCodeLifespan": "600",
+    "parRequestUriLifespan": "60",
+    "clientSessionMaxLifespan": "0",
+    "darkMode": "true"
+  },
+  "keycloakVersion": "26.4.7",
+  "userManagedAccessAllowed": false,
+  "organizationsEnabled": false,
+  "clientProfiles": {
+    "profiles": []
+  },
+  "clientPolicies": {
+    "policies": []
+  }
+}

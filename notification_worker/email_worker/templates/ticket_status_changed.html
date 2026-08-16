@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickDesk - Estado do Ticket Atualizado</title>
+  <style>
+    body, table, td, p, a, li, blockquote {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    table, td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+    }
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      background-color: #f4f6f9;
+    }
+    @media screen and (max-width: 600px) {
+      .container { width: 100% !important; }
+      .content { padding: 24px !important; }
+      .btn { display: block !important; width: 100% !important; box-sizing: border-box; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f6f9;">
+  
+  <div style="display: none; max-height: 0; overflow: hidden;">
+    Ticket #{{ticket_id}} - Estado alterado para {{new_status}}
+  </div>
+  
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f4f6f9;">
+    <tr>
+      <td align="center" style="padding: 40px 16px;">
+        
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" class="container" style="max-width: 600px; width: 100%;">
+          
+          <!-- Header -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #1B3A57 0%, #2d5a87 100%); padding: 32px 40px; border-radius: 12px 12px 0 0;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td>
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td style="padding-right: 12px; vertical-align: middle;">
+                          <div style="width: 44px; height: 44px; background-color: #F7931E; border-radius: 10px; text-align: center; line-height: 44px;">
+                            <span style="color: #ffffff; font-size: 22px; font-weight: bold; font-family: 'Segoe UI', sans-serif;">Q</span>
+                          </div>
+                        </td>
+                        <td style="vertical-align: middle;">
+                          <span style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 26px; font-weight: 700; color: #ffffff;">Quick</span><span style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 26px; font-weight: 700; color: #F7931E;">Desk</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td align="right" style="vertical-align: middle;">
+                    <span style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 1px;">IT Support Platform</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          <!-- Banner -->
+          <tr>
+            <td style="background-color: #3B82F6; padding: 16px 40px;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td style="vertical-align: middle;">
+                    <span style="font-family: 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; color: #ffffff; text-transform: uppercase; letter-spacing: 1px;">
+                      ↻ Estado Atualizado
+                    </span>
+                  </td>
+                  <td align="right" style="vertical-align: middle;">
+                    <span style="font-family: 'Segoe UI', sans-serif; font-size: 13px; color: rgba(255,255,255,0.9);">
+                      {{updated_at}}
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          <!-- Content -->
+          <tr>
+            <td class="content" style="background-color: #ffffff; padding: 40px;">
+              
+              <!-- Greeting -->
+              <p style="font-family: 'Segoe UI', sans-serif; font-size: 16px; color: #1B3A57; margin: 0 0 24px 0;">
+                Olá <strong>{{recipient_name}}</strong>,
+              </p>
+              
+              <p style="font-family: 'Segoe UI', sans-serif; font-size: 15px; color: #4a5568; line-height: 1.6; margin: 0 0 32px 0;">
+                O estado do seu ticket foi atualizado. Veja abaixo os detalhes da alteração.
+              </p>
+              
+              <!-- Ticket Reference -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: 24px;">
+                <tr>
+                  <td style="background-color: #f8fafc; border-radius: 8px; padding: 16px 20px; border-left: 4px solid #F7931E;">
+                    <span style="font-family: 'Segoe UI', sans-serif; font-size: 13px; color: #64748b;">Ticket</span>
+                    <span style="font-family: 'Segoe UI', sans-serif; font-size: 20px; font-weight: 700; color: #1B3A57; margin-left: 8px;">#{{ticket_id}}</span>
+                    <span style="font-family: 'Segoe UI', sans-serif; font-size: 14px; color: #64748b; margin-left: 16px;">{{category_name}}</span>
+                  </td>
+                </tr>
+              </table>
+              
+              <!-- Status Change Card -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 32px;">
+                <tr>
+                  <td style="padding: 32px;">
+                    
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td align="center" width="40%">
+                          <span style="font-family: 'Segoe UI', sans-serif; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 12px;">Estado Anterior</span>
+                          <span style="display: inline-block; padding: 10px 20px; background-color: {{old_status_bg}}; color: {{old_status_color}}; font-family: 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 24px;">
+                            {{old_status}}
+                          </span>
+                        </td>
+                        <td align="center" width="20%">
+                          <div style="font-size: 28px; color: #F7931E;">→</div>
+                        </td>
+                        <td align="center" width="40%">
+                          <span style="font-family: 'Segoe UI', sans-serif; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 12px;">Novo Estado</span>
+                          <span style="display: inline-block; padding: 10px 20px; background-color: {{new_status_bg}}; color: {{new_status_color}}; font-family: 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 24px;">
+                            {{new_status}}
+                          </span>
+                        </td>
+                      </tr>
+                    </table>
+                    
+                    <!-- Divider -->
+                    <div style="height: 1px; background-color: #e2e8f0; margin: 24px 0;"></div>
+                    
+                    <!-- Changed By -->
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td align="center">
+                          <span style="font-family: 'Segoe UI', sans-serif; font-size: 13px; color: #64748b;">
+                            Alterado por <strong style="color: #1B3A57;">{{actor_name}}</strong>
+                          </span>
+                          <br>
+                          <span style="font-family: 'Segoe UI', sans-serif; font-size: 12px; color: #94a3b8;">
+                            {{actor_role}} • {{updated_at}}
+                          </span>
+                        </td>
+                      </tr>
+                    </table>
+                    
+                  </td>
+                </tr>
+              </table>
+              
+              <!-- Comment if exists -->
+              {% if comment %}
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: 32px;">
+                <tr>
+                  <td>
+                    <span style="font-family: 'Segoe UI', sans-serif; font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Comentário</span>
+                    <div style="margin-top: 12px; padding: 20px; background-color: #fffbeb; border-radius: 8px; border-left: 4px solid #F7931E;">
+                      <p style="font-family: 'Segoe UI', sans-serif; font-size: 14px; color: #4a5568; line-height: 1.6; margin: 0;">
+                        {{comment}}
+                      </p>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+              {% endif %}
+              
+              <!-- CTA Button -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td align="center">
+                    <a href="{{ticket_url}}" class="btn" style="display: inline-block; padding: 16px 40px; background-color: #F7931E; color: #ffffff; font-family: 'Segoe UI', sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 8px;">
+                      Ver Detalhes do Ticket
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              
+            </td>
+          </tr>
+          
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #1B3A57; padding: 32px 40px; border-radius: 0 0 12px 12px;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td align="center">
+                    <p style="font-family: 'Segoe UI', sans-serif; font-size: 13px; color: rgba(255,255,255,0.7); margin: 0 0 8px 0;">
+                      Este email foi enviado automaticamente pelo sistema QuickDesk.
+                    </p>
+                    <p style="font-family: 'Segoe UI', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin: 0;">
+                      © 2025 QuickDesk - IT Support Platform
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+        </table>
+        
+      </td>
+    </tr>
+  </table>
+  
+</body>
+</html>

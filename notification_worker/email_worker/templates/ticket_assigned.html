@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickDesk - Ticket Assigned</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f6f9;">
+
+<!-- Preheader -->
+<div style="display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#f4f6f9;">
+  Ticket #{{ticket_id}} has been assigned to you
+</div>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f6f9;">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+
+      <!-- Container -->
+      <table width="600" cellpadding="0" cellspacing="0" border="0"
+             style="width:100%; max-width:600px; background-color:#ffffff; border-radius:12px; overflow:hidden;">
+
+        <!-- Header -->
+        <tr>
+          <td style="background-color:#1B3A57; padding:32px 40px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td>
+                  <table cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="width:44px; height:44px; background-color:#F7931E; border-radius:8px;
+                                 text-align:center; font-family:Arial,sans-serif;
+                                 font-size:22px; font-weight:bold; color:#ffffff;">
+                        Q
+                      </td>
+                      <td style="padding-left:12px; font-family:Arial,sans-serif;
+                                 font-size:24px; font-weight:bold; color:#ffffff;">
+                        Quick<span style="color:#F7931E;">Desk</span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td align="right"
+                    style="font-family:Arial,sans-serif; font-size:12px;
+                           color:#d1d5db; text-transform:uppercase; letter-spacing:1px;">
+                  IT Support Platform
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Banner -->
+        <tr>
+          <td style="background-color:#6366F1; padding:14px 40px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="font-family:Arial,sans-serif; font-size:14px;
+                           font-weight:bold; color:#ffffff; text-transform:uppercase;">
+                  Ticket Assigned
+                </td>
+                <td align="right"
+                    style="font-family:Arial,sans-serif; font-size:13px; color:#ffffff;">
+                  {{assigned_at}}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Content -->
+        <tr>
+          <td style="padding:40px; font-family:Arial,sans-serif; color:#1B3A57;">
+
+            <p style="font-size:16px; margin:0 0 24px 0;">
+              Hello <strong>{{assignee_name}}</strong>,
+            </p>
+
+            <p style="font-size:15px; line-height:1.6; color:#4a5568; margin:0 0 32px 0;">
+              A new ticket has been assigned to you. Please review the details below
+              and start working on it as soon as possible.
+            </p>
+
+            <!-- Assignment Summary -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                   style="background-color:#EEF2FF; border:1px solid #E0E7FF;
+                          border-radius:8px; margin-bottom:24px;">
+              <tr>
+                <td style="padding:20px; text-align:center;">
+                  <p style="margin:0 0 6px 0; font-size:13px; color:#4338CA; text-transform:uppercase;">
+                    Assigned to
+                  </p>
+                  <p style="margin:0; font-size:18px; font-weight:bold; color:#1E1B4B;">
+                    {{assignee_name}}
+                  </p>
+                  <p style="margin:6px 0 0 0; font-size:13px; color:#4F46E5;">
+                    by {{actor_name}}
+                  </p>
+                </td>
+              </tr>
+            </table>
+
+            <!-- Ticket Card -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                   style="background-color:#f8fafc; border:1px solid #e2e8f0;
+                          border-radius:10px; margin-bottom:32px;">
+              <tr>
+                <td style="padding:24px;">
+
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td>
+                        <span style="font-size:12px; color:#64748b; text-transform:uppercase;">Ticket</span><br>
+                        <span style="font-size:26px; font-weight:bold;">#{{ticket_id}}</span>
+                      </td>
+                      <td align="right">
+                        <span style="display:inline-block; padding:6px 14px;
+                                     background-color:#FEF3C7; color:#92400E;
+                                     font-size:12px; font-weight:bold; text-transform:uppercase;
+                                     border-radius:14px;">
+                          {{status}}
+                        </span>
+                      </td>
+                    </tr>
+                  </table>
+
+                  <hr style="border:none; border-top:1px solid #e2e8f0; margin:20px 0;">
+
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td width="50%" style="padding-bottom:16px;">
+                        <span style="font-size:12px; color:#64748b; text-transform:uppercase;">Category</span><br>
+                        <span style="font-size:15px;">{{category_name}}</span>
+                      </td>
+                      <td width="50%" style="padding-bottom:16px;">
+                        <span style="font-size:12px; color:#64748b; text-transform:uppercase;">Priority</span><br>
+                        <span style="font-size:15px; font-weight:bold;">{{priority}}</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span style="font-size:12px; color:#64748b; text-transform:uppercase;">Requester</span><br>
+                        <span style="font-size:15px;">{{requester_name}}</span>
+                      </td>
+                      <td>
+                        <span style="font-size:12px; color:#64748b; text-transform:uppercase;">Created at</span><br>
+                        <span style="font-size:15px;">{{created_at}}</span>
+                      </td>
+                    </tr>
+                  </table>
+
+                  {% if description %}
+                  <div style="margin-top:20px;">
+                    <span style="font-size:12px; color:#64748b; text-transform:uppercase;">Description</span>
+                    <p style="margin-top:8px; font-size:14px; line-height:1.6;
+                              background-color:#ffffff; padding:14px;
+                              border:1px solid #e2e8f0; border-radius:6px;">
+                      {{description}}
+                    </p>
+                  </div>
+                  {% endif %}
+
+                </td>
+              </tr>
+            </table>
+
+            {% if sla_deadline %}
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:32px;">
+              <tr>
+                <td style="background-color:#FEF3C7; padding:16px 20px; border-left:4px solid #F59E0B;">
+                  <p style="margin:0; font-size:13px; font-weight:bold; color:#92400E;">
+                    SLA Deadline
+                  </p>
+                  <p style="margin:4px 0 0 0; font-size:14px; color:#78350F;">
+                    {{sla_deadline}}
+                  </p>
+                </td>
+              </tr>
+            </table>
+            {% endif %}
+
+            <!-- CTA -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center">
+                  <a href="{{ticket_url}}"
+                     style="display:inline-block; padding:14px 36px;
+                            background-color:#F7931E; color:#ffffff;
+                            font-size:15px; font-weight:bold;
+                            text-decoration:none; border-radius:6px;">
+                    Start Working on Ticket
+                  </a>
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background-color:#1B3A57; padding:28px 40px; text-align:center;">
+            <p style="margin:0 0 8px 0; font-size:13px; color:#cbd5e1;">
+              This email was automatically sent by the QuickDesk system.
+            </p>
+            <p style="margin:0; font-size:12px; color:#94a3b8;">
+              © 2025 QuickDesk – IT Support Platform
+            </p>
+          </td>
+        </tr>
+
+      </table>
+      <!-- End Container -->
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
